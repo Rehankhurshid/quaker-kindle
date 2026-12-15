@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>BLUE QUAKER · Care Hub</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f4f4;
+      --surface-2: #ececec;
+      --ink: #171a20;
+      --ink-2: #393c41;
+      --muted: #5c5e62;
+      --border: #e2e3e3;
+      --black: #000000;
+      --red: #e82127;
+      --green: #15803d;
+      --amber: #b45309;
+      --radius: 3px;
+      --font: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+
+    /* Top Obsidian Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--black);
+      color: #fff;
+      border-bottom: 1px solid #222;
+    }
+    .topbar-accent {
+      height: 3px;
+      background: var(--red);
+      width: 100%;
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--red); }
+    .top-meta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a2a3a5;
+      text-align: right;
+    }
+
+    /* Tabs */
+    .nav-wrap {
+      background: #0d0e11;
+      border-bottom: 1px solid #222;
+    }
+    .nav {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #a2a3a5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 6px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav button:hover { color: #fff; }
+    .nav button.active {
+      color: #fff;
+      border-bottom-color: var(--red);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 0 60px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Hero Strip */
+    .hero {
+      background: var(--black);
+      color: #fff;
+      padding: 22px 18px 20px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      border: 1px solid #333;
+      background: #14161a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: #262930; }
+    .icon-btn.ghost {
+      background: transparent;
+      color: #a2a3a5;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      margin: 14px 0 4px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: #a2a3a5;
+    }
+    .prog-track {
+      margin-top: 16px;
+      height: 3px;
+      background: #26282c;
+      width: 100%;
+    }
+    .prog-fill {
+      height: 3px;
+      background: var(--red);
+      width: 10%;
+      transition: width 0.25s ease;
+    }
+    .prog-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8e9094;
+    }
+
+    /* Telemetry Strip */
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      padding: 14px 8px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: 0; }
+    .stat-k {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-v {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .section {
+      padding: 22px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .eyebrow.red { color: var(--red); }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Callout / Focus Box */
+    .focus-box {
+      background: var(--surface);
+      border-left: 3px solid var(--red);
+      padding: 16px 18px;
+    }
+    .focus-box.dark {
+      background: var(--ink);
+      color: #fff;
+      border-left: 3px solid var(--red);
+    }
+    .focus-box.dark .eyebrow { color: #a2a3a5; }
+    .focus-goal {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+    }
+    ul.clean li {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    ul.clean li:last-child { margin-bottom: 0; }
+
+    /* Interactive Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.done {
+      opacity: 0.65;
+      background: #fafafa;
+    }
+    .check-item.done .check-main { text-decoration: line-through; }
+    .check-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .check-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Log Inputs */
+    .log-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d0d1d2;
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #2c3038; }
+    .btn.secondary {
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn.secondary:hover { background: var(--surface); }
+    .btn.red {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Timers */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .timer-readout {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 10px;
+    }
+    .timer-btn {
+      width: 100%;
+      padding: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .timer-btn.running {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Videos */
+    .video-list {
+      border-top: 1px solid var(--border);
+    }
+    .video-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .video-link:hover { color: var(--red); }
+    .video-play {
+      color: var(--red);
+      margin-right: 10px;
+      font-weight: 700;
+    }
+
+    /* 30-Day Grid */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .day-tile {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 8px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+    }
+    .day-tile:hover { border-color: var(--ink); }
+    .day-tile.current {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .day-tile.today-mark { border-top: 3px solid var(--red); }
+    .day-tile-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+    .day-tile-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    /* Food Lookup */
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #c8c9ca;
+      border-radius: var(--radius);
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .search-input:focus { outline: none; border-color: var(--ink); }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .food-list {
+      border-top: 1px solid var(--border);
+    }
+    .food-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .food-name { font-size: 14px; font-weight: 600; }
+    .food-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.safe { background: #dcfce7; color: #166534; }
+    .badge.treat { background: #fef3c7; color: #92400e; }
+    .badge.toxic { background: #fee2e2; color: #991b1b; }
+
+    /* Temp Slider */
+    .temp-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: var(--radius);
+    }
+    .temp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .temp-num {
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .temp-verdict {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .temp-slider {
+      width: 100%;
+      accent-color: var(--ink);
+      margin: 6px 0;
+    }
+
+    /* Spec Table */
+    table.specs {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+    }
+    table.specs td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+    table.specs td:first-child {
+      width: 130px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* Safety Cards */
+    .alert-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      padding: 16px;
+      background: #fff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: var(--radius);
+    }
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .telemetry { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .log-grid { grid-template-columns: repeat(2, 1fr); }
+      .timer-grid { grid-template-columns: 1fr; }
+      .day-grid { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-accent"></div>
+    <div class="topbar-inner">
+      <div class="brand">BLUE QUAKER <span>·</span> HUB</div>
+      <div class="top-meta" id="topMeta">LOADING IST...</div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Hub Sections">
+        <button type="button" class="active" data-tab="today">Today</button>
+        <button type="button" data-tab="plan">30-Day Plan</button>
+        <button type="button" data-tab="feed">Feed &amp; Food</button>
+        <button type="button" data-tab="safety">Safety</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today" class="panel active">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="day-controls">
+            <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Previous Day">&larr;</button>
+            <span class="icon-btn" id="dayBadge" style="cursor:default;">DAY 01</span>
+            <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next Day">&rarr;</button>
+          </div>
+          <button type="button" class="icon-btn ghost" id="jumpTodayBtn">Jump to Today (IST)</button>
+        </div>
+        <h1 class="hero-title" id="heroFocus">Loading...</h1>
+        <div class="hero-sub" id="heroPhase"></div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <div class="prog-meta">
+          <span id="progLeft">DAY 1 OF 30</span>
+          <span id="progRight">IST LIVE</span>
+        </div>
+      </div>
+
+      <div class="telemetry" id="telemetryBar"></div>
+
+      <div class="section">
+        <div class="focus-box">
+          <div class="eyebrow red">ACTIVE FOCUS</div>
+          <div class="focus-goal" id="middayGoal"></div>
+          <ul class="clean" id="middaySteps"></ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">HANDLE TODAY</div>
+        <h2 class="sec-title">Daily Checklist &amp; Care Log</h2>
+        <div class="check-list" id="dailyChecklist"></div>
+
+        <div class="log-grid">
+          <div class="field">
+            <label for="amMl">AM Feed (ml)</label>
+            <input id="amMl" type="number" step="0.5" min="0" max="25" placeholder="8-12">
+          </div>
+          <div class="field">
+            <label for="amTemp">AM Temp (&deg;C)</label>
+            <input id="amTemp" type="number" step="0.1" min="35" max="45" placeholder="39.0">
+          </div>
+          <div class="field">
+            <label for="weightG">Weight (g)</label>
+            <input id="weightG" type="number" step="1" min="40" max="200" placeholder="grams">
+          </div>
+          <div class="field">
+            <label for="pmMl">PM Feed (ml)</label>
+            <input id="pmMl" type="number" step="0.5" min="0" max="25" placeholder="8-12">
+          </div>
+          <div class="field">
+            <label for="pmTemp">PM Temp (&deg;C)</label>
+            <input id="pmTemp" type="number" step="0.1" min="35" max="45" placeholder="39.0">
+          </div>
+          <div class="field">
+            <label for="solidsIn">Solids Eaten</label>
+            <input id="solidsIn" type="text" placeholder="Seeds, sweet corn">
+          </div>
+          <div class="field full">
+            <label for="notesIn">Mood / Training Notes</label>
+            <input id="notesIn" type="text" placeholder="Favorite treat spotted, energy, calm step-ups...">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="copyLogBtn">Copy Log for Bird Guide</button>
+          <button type="button" class="btn secondary" id="clearDayBtn">Reset Day</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">BUILT-IN TOOLS</div>
+        <h2 class="sec-title">Quick Timers</h2>
+        <div class="timer-grid">
+          <div class="timer-card">
+            <div class="eyebrow">CORN SOAK</div>
+            <div class="timer-readout" id="t-corn">03:30</div>
+            <button type="button" class="timer-btn" data-timer="corn" data-secs="210">Start 3m 30s</button>
+          </div>
+          <div class="timer-card">
+            <div class="eyebrow">TRAINING BURST</div>
+            <div class="timer-readout" id="t-train">04:00</div>
+            <button type="button" class="timer-btn" data-timer="train" data-secs="240">Start 4m 00s</button>
+          </div>
+          <div class="timer-card">
+            <div class="eyebrow">PULL WET FOOD</div>
+            <div class="timer-readout" id="t-pull" style="font-size:18px;padding-top:5px;">--:-- IST</div>
+            <button type="button" class="timer-btn" id="pullFoodBtn">Served Now (+2.5h)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">WATCH TODAY · PARROT WIZARD</div>
+        <h2 class="sec-title">Matched Training Videos</h2>
+        <div class="video-list" id="todayVideos"></div>
+        <div class="btn-row">
+          <a class="btn secondary" href="https://youtube.com/playlist?list=PL7r8khfXHubuk6-hIwTcetGq538fRRdqT" target="_blank" rel="noopener">Full 30-Day Playlist &rarr;</a>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="focus-box dark">
+          <div class="eyebrow">UP NEXT · TOMORROW</div>
+          <div id="tomorrowNote" style="font-size:14px;line-height:1.55;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 30-DAY PLAN -->
+    <section id="tab-plan" class="panel">
+      <div class="section">
+        <div class="eyebrow">FIRST-MONTH ROADMAP</div>
+        <h2 class="sec-title">30-Day Care &amp; Bonding Timeline</h2>
+        <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Tap any day below to open its exact routine, checklist, and videos.</p>
+        <div class="day-grid" id="dayGrid"></div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">CORE PRINCIPLES</div>
+        <h2 class="sec-title">The 5 Golden Rules for Quakers</h2>
+        <div class="grid-2">
+          <div class="card"><h4>1. Never Withhold Formula</h4><p>A 2.5-month-old baby needs full morning and night nutrition. Use tiny solid snacks in the afternoon for training.</p></div>
+          <div class="card"><h4>2. Always Respect a &ldquo;No&rdquo;</h4><p>If your bird leans away, opens its beak, or lunges, back off at once. Pushing through warnings builds biting habits.</p></div>
+          <div class="card"><h4>3. Short Upbeat Bursts</h4><p>Two 4-minute sessions ending on a win build far more trust than one long 20-minute drill.</p></div>
+          <div class="card"><h4>4. Track Morning Weight</h4><p>Weighing before the morning feed catches slow eating days early during weaning.</p></div>
+          <div class="card"><h4>5. Protect 10-12h Dark Sleep</h4><p>Well-rested Quakers stay playful and gentle; overtired ones turn loud and nippy.</p></div>
+          <div class="card"><h4>6. Handle Nips Calmly</h4><p>Never yelp or flick the beak. Gently set your Quaker on a stand for 15 seconds and redirect to a wooden chew toy.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FEED & FOOD -->
+    <section id="tab-feed" class="panel">
+      <div class="section">
+        <div class="eyebrow">INSTANT LOOKUP</div>
+        <h2 class="sec-title">Safe vs. Toxic Food Checker</h2>
+        <input type="search" id="foodSearch" class="search-input" placeholder="Search a food (e.g. avocado, corn, apple, broccoli, milk, papaya)...">
+        <div class="filter-pills" id="foodFilters">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="safe">Safe Daily</button>
+          <button type="button" class="pill" data-filter="treat">Rewards (~10%)</button>
+          <button type="button" class="pill" data-filter="toxic">Toxic (Never)</button>
+        </div>
+        <div class="food-list" id="foodList"></div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">HAND-FEEDING TELEMETRY</div>
+        <h2 class="sec-title">Formula Temperature Check</h2>
+        <div class="temp-box">
+          <div class="temp-header">
+            <div class="temp-num" id="tempVal">39.0&deg;C</div>
+            <div class="temp-verdict" id="tempVerdict" style="color:var(--green);">OPTIMAL (IDEAL 39&deg;C)</div>
+          </div>
+          <input type="range" id="tempSlider" class="temp-slider" min="34" max="45" step="0.5" value="39">
+          <div id="tempAdvice" style="font-size:13px;color:var(--ink-2);margin-top:6px;">Safe range is strictly 38&deg;C to 41&deg;C. Stir well to eliminate hot spots and never microwave formula.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">PRECISION SPECS</div>
+        <h2 class="sec-title">Hand-Feeding &amp; Syringe Angle</h2>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:16px;margin-bottom:16px;text-align:center;">
+          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;display:block;margin:0 auto;" aria-label="Syringe angle diagram">
+            <rect x="0" y="0" width="420" height="130" fill="#f4f4f4"/>
+            <text x="16" y="22" font-size="10" font-weight="700" fill="#5c5e62" letter-spacing="1.2">YOUR LEFT (BIRD'S RIGHT = FOOD PIPE)</text>
+            <text x="248" y="22" font-size="10" font-weight="700" fill="#5c5e62" letter-spacing="1.2">YOUR RIGHT (ENTRY SIDE)</text>
+            <circle cx="210" cy="76" r="34" fill="#ffffff" stroke="#171a20" stroke-width="2.5"/>
+            <circle cx="198" cy="68" r="3" fill="#171a20"/>
+            <circle cx="222" cy="68" r="3" fill="#171a20"/>
+            <polygon points="210,74 198,87 222,87" fill="#d9dadb" stroke="#171a20" stroke-width="2"/>
+            <path d="M196 90 C190 105, 190 116, 192 124" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <line x1="330" y1="68" x2="218" y2="83" stroke="#e82127" stroke-width="5" stroke-linecap="round"/>
+            <line x1="332" y1="68" x2="365" y2="63" stroke="#171a20" stroke-width="8" stroke-linecap="round"/>
+            <text x="16" y="118" font-size="11" font-weight="700" fill="#15803d">Esophagus (Food Pipe)</text>
+            <text x="255" y="118" font-size="11" font-weight="700" fill="#e82127">Aim Gently Right &rarr; Left</text>
+          </svg>
+        </div>
+        <table class="specs">
+          <tr><td>Crop First</td><td>Morning crop MUST feel flat and empty before feeding. Never layer fresh mix over old food.</td></tr>
+          <tr><td>Mix Ratio</td><td>2 tsp NutriBird + freshly boiled water; stir smooth with zero lumps (Paper Boat juice thickness).</td></tr>
+          <tr><td>Portion</td><td>8 to 12 ml by crop feel (do not force 15 ml). Pause every 1-2 ml so your bird breathes easily.</td></tr>
+          <tr><td>Sweet Corn</td><td>Soak 1-2 tbsp plain frozen sweet corn in boiling water 3-4 min, drain, cool to lukewarm, squish 4-5 kernels. Pull after 2-3 hrs.</td></tr>
+          <tr><td>Weaning</td><td>Abundance weaning: keep daytime solids available; drop a hand-feed only after 3 straight days of minimal intake with steady weight.</td></tr>
+          <tr><td>Adult Goal</td><td>60-70% natural medium pellets (ZuPreem Natural Medium or HARI Tropican), 20-30% veggies/sprouts, ~10% seeds/fruit.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: SAFETY -->
+    <section id="tab-safety" class="panel">
+      <div class="section">
+        <div class="alert-card">
+          <div class="eyebrow red">EMERGENCY VET RED FLAGS</div>
+          <h2 class="sec-title" style="margin-bottom:8px;">Stop Feeding &amp; Call Avian Vet Immediately</h2>
+          <ul class="clean">
+            <li><strong>Crop still full in the morning:</strong> Skip morning feed, offer a few drops of plain warm water only, keep warm, and call an avian vet (possible crop stasis / sour crop).</li>
+            <li><strong>Coughing, sneezing, or clicking breaths:</strong> Stop feeding immediately, keep upright and warm (possible aspiration).</li>
+            <li><strong>Fluffed &amp; sleepy during active hours:</strong> Sitting on cage floor, tail bobbing with each breath, watery droppings, or &gt;5-10% weight drop.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">HOME &amp; AIR PROTOCOL</div>
+        <h2 class="sec-title">Zero-Tolerance Hazards</h2>
+        <div class="grid-2">
+          <div class="card"><h4>Ceiling Fans OFF</h4><p>Switch fans fully off and wait for blades to stop before opening the cage door. Close toilet lids and draw curtains over large glass.</p></div>
+          <div class="card"><h4>No Toxic Fumes</h4><p>Keep far from Teflon/non-stick cookware, cooking smoke, agarbatti (incense), dhoop, mosquito coils/vaporizers, perfumes, and bleach.</p></div>
+          <div class="card"><h4>Safe Metals Only</h4><p>No brass, zinc, or galvanized wire (causes heavy metal poisoning). Use uncoated 304 stainless steel or untreated neem wood only.</p></div>
+          <div class="card"><h4>Toy Checks</h4><p>Snip off cheap small bells (sharp clappers trap toes/beaks) and trim frayed cotton rope threads regularly.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">BEHAVIOR DECODER</div>
+        <h2 class="sec-title">Quaker Body Language</h2>
+        <table class="specs">
+          <tr><td>Relaxed</td><td>Slightly fluffed, one foot tucked up, soft chirps, quiet beak grinding before sleep &rarr; feels safe.</td></tr>
+          <tr><td>Curious</td><td>Smooth feathers, leaning slightly forward, bright eyes &rarr; ideal window for a 3-5 min training burst.</td></tr>
+          <tr><td>Saying &ldquo;No&rdquo;</td><td>Rapid eye pinning, slicked feathers, crouching with open beak, lunging &rarr; back off calmly; pause 5 min.</td></tr>
+          <tr><td>Unwell</td><td>Fluffed and sleepy midday, cage floor sitting, tail bobbing &rarr; keep warm, check crop, call avian vet.</td></tr>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="eyebrow">SETUP VERIFICATION</div>
+        <h2 class="sec-title">Cage &amp; Gear Checklist</h2>
+        <div class="check-list" id="gearChecklist"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>BLUE QUAKER · HUB</strong> &middot; Local browser storage (zero personal data online)</span>
+    <a href="../index.html">Kindle E-Ink Board &rarr;</a>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const START_DATE_STR = "2026-12-14";
+    const PLAYLIST_URL = "https://youtube.com/playlist?list=PL7r8khfXHubuk6-hIwTcetGq538fRRdqT";
+
+    const DAY_PLANS = {
+      1: { short: "Decompress", phase: "Phase 1 · Decompress & Feel Safe (Days 1-3)", focus: "Calm Arrival & Quiet Settling", weaning: true, goal: "Keep the room calm and steady while your Quaker adjusts.", steps: ["Keep cage at eye level away from drafts, kitchen fumes, and commotion.", "Talk softly during hand-feeds so your voice signals calm safety.", "Offer fresh water, seeds, and lukewarm thawed sweet corn (pull in 2-3 hrs).", "No grabbing, cornering, or forcing fingers under its belly."], videos: [["Video 1: What Is This New Parrot? (1:19)", "https://www.youtube.com/watch?v=qE36Bnkbc9M"], ["Video 2: New Quaker Starting to Settle In (0:54)", "https://www.youtube.com/watch?v=tf9dj80E0_E"]], tomorrow: "Day 2: Become the 'good news' person with casual treat drops." },
+      2: { short: "Decompress", phase: "Phase 1 · Decompress & Feel Safe (Days 1-3)", focus: "Become the 'Good News' Person", weaning: true, goal: "Build positive association without asking for anything yet.", steps: ["Drop a small snack into the dish whenever you pass, expecting nothing.", "Sit beside the cage and talk softly for 5-10 minutes.", "Serve fresh water, seeds, and lukewarm sweet corn (pull in 2-3 hrs).", "Back off calmly at any 'no' sign."], videos: [["Video 2: New Quaker Starting to Settle In (0:54)", "https://www.youtube.com/watch?v=tf9dj80E0_E"], ["Video 3: Helping My New Quaker Settle In (2:58)", "https://www.youtube.com/watch?v=jIMrkg-afgs"]], tomorrow: "Day 3: Spot your Quaker's #1 favorite treat to save for Day 4 clicker training." },
+      3: { short: "Spot treat", phase: "Phase 1 · Decompress & Feel Safe (Days 1-3)", focus: "Spot the #1 Favorite Treat", weaning: true, goal: "Finish settling in and identify the top solid snack your bird picks first.", steps: ["Offer a tiny sampler (sunflower seed, safflower seed, sweet corn kernel) and spot the #1 pick.", "Reserve that winning treat strictly for training starting tomorrow.", "Drop occasional treats when walking past and talk softly (no forcing).", "Refresh water, seeds, and lukewarm sweet corn (pull corn after 2-3 hrs)."], videos: [["Video 3: Helping My New Quaker Settle In (2:58)", "https://www.youtube.com/watch?v=jIMrkg-afgs"], ["Video 4: Treats I Use for Quaker Training (3:45)", "https://www.youtube.com/watch?v=-Fz6RIKghzY"]], tomorrow: "Day 4 (Phase 2 starts!): Charge the clicker with 5-8 quick reps using today's winning treat." },
+      4: { short: "Charge clicker", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "Charge the Clicker", weaning: true, goal: "Pair one crisp click with an immediate tiny treat.", steps: ["Run 1-2 short sessions (3-5 min), about 3-4 hrs after the morning feed.", "Offer a tiny favorite treat and click the exact instant your bird takes it (5-8 reps).", "If the clicker startles your bird, muffle it in your pocket or use a soft tongue click.", "Refresh water, seeds, and lukewarm corn or soft veggies (pull in 2-3 hrs)."], videos: [["Video 5: Clicker Training Intro (4:29)", "https://www.youtube.com/watch?v=e0dpgO2PB4Y"], ["Video 6: Scared of Clicker? (0:50)", "https://www.youtube.com/watch?v=p6KIaLjrYVo"]], tomorrow: "Day 5: Introduce a plain wooden chopstick as a target stick." },
+      5: { short: "First target", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "First Target Stick Touches", weaning: true, goal: "Teach gentle beak touches on the tip of a plain wooden chopstick.", steps: ["Do 2-3 warm-up clicker reps, then hold a wooden chopstick tip 1-2 inches from the beak.", "The instant your Quaker gently touches the tip, CLICK + treat.", "If shy around hands, target through the cage bars first.", "Keep sessions to two upbeat 3-5 min bursts ending on a win."], videos: [["Video 7: Teaching Quaker to Target First Time (3:26)", "https://www.youtube.com/watch?v=kxZtpxBKyNE"]], tomorrow: "Day 6: Target a few inches left and right across the perch." },
+      6: { short: "Target perch", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "Target Across the Perch", weaning: true, goal: "Build voluntary movement along the perch following the target tip.", steps: ["Move the chopstick tip a few inches left or right inside the cage.", "Click + reward every calm step along the perch to touch the tip.", "Keep bites tiny (half seed or soft corn piece) across two 3-5 min bursts.", "Refresh water, seeds, and soft veggies/corn (pull wet food in 2-3 hrs)."], videos: [["Video 8: Target Training Inside Cage (2:34)", "https://www.youtube.com/watch?v=5Wcp2E1GstQ"]], tomorrow: "Day 7: Target toward the open cage doorway (fans OFF)." },
+      7: { short: "Target door", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "Target to the Cage Door", weaning: true, goal: "Build comfort moving up to the open doorway and back inside calmly.", steps: ["Confirm ceiling fans are OFF and windows/curtains are secure.", "Target toward the open doorway, clicking + treating each calm step.", "Also target back onto an inside perch so going in always earns a reward.", "Two short 3-5 min sessions; refresh water and daytime bowls."], videos: [["Video 8: Target Training Inside Cage (2:34)", "https://www.youtube.com/watch?v=5Wcp2E1GstQ"], ["Video 9a: First Time Out of Cage (0:54)", "https://www.youtube.com/watch?v=perg38uiBAI"]], tomorrow: "Day 8 (Phase 3 starts!): Voluntary door exits and rewarded returns." },
+      8: { short: "Out & back in", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Voluntary Exits & Rewarded Returns", weaning: true, goal: "Make coming out and returning inside equally rewarding (never chase).", steps: ["Verify ceiling fans OFF before opening the door.", "Target onto the open doorway or outer perch (click + treat), then right back inside for another treat.", "Repeat 3-4 calm in-and-out reps across two 3-5 min bursts.", "Offer water, seeds, crushed pellets, and soft veggies/corn."], videos: [["Video 9a: First Time Out of Cage (0:54)", "https://www.youtube.com/watch?v=perg38uiBAI"], ["Video 9b: Coming Out & Going Back In (0:59)", "https://www.youtube.com/watch?v=ScFNFJGaFLk"]], tomorrow: "Day 9: Guide voluntary step-ups onto your finger or handheld neem perch." },
+      9: { short: "Step-up start", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Start Voluntary Step-Up", weaning: true, goal: "Guide your bird to step onto your hand or handheld perch by choice.", steps: ["Hold your finger (or handheld neem perch) steady in front of its lower chest.", "Place the chopstick tip just behind your hand so it steps across voluntarily. Click + reward.", "Never push into its belly; reward even one foot stepping on.", "Finish with a calm rewarded return to the cage."], videos: [["Video 10: Learning to Step Up On My Hand (4:48)", "https://www.youtube.com/watch?v=kDln_xO56Tg"]], tomorrow: "Day 10: Pair the verbal cue 'Step up' once reliable." },
+      10: { short: "Step-up cue", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Add the 'Step Up' Cue", weaning: true, goal: "Pair 'Step up' with smooth, confident voluntary steps.", steps: ["Once your bird steps on 8/10 times smoothly, say 'Step up' right before offering your hand.", "Gradually fade the chopstick so your cue + hand earns the click and treat.", "Run two upbeat 4-5 min bursts; always reward calm cage returns.", "Keep offering seeds, crushed pellets, and fresh chop daytime."], videos: [["Video 10: Learning to Step Up On My Hand (4:48)", "https://www.youtube.com/watch?v=kDln_xO56Tg"], ["Short: How I Train A Quaker (0:51)", "https://www.youtube.com/watch?v=KFs7pJU65bM"]], tomorrow: "Day 11: Move short sessions onto a tabletop stand away from the cage." },
+      11: { short: "Tabletop stand", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Tabletop Stand Training", weaning: true, goal: "Build confidence away from the cage to prevent cage territoriality.", steps: ["Verify ceiling fans OFF and curtains drawn.", "Move to a neutral tabletop neem/304-steel playstand away from the cage.", "Run 4-5 calm 'Step up' reps and reward relaxing or chewing wood toys.", "Return inside the cage for a jackpot treat."], videos: [["Video 10: Learning to Step Up On My Hand (4:48)", "https://www.youtube.com/watch?v=kDln_xO56Tg"]], tomorrow: "Day 12 (Phase 4 starts!): Short 4-to-6-inch recall hops to your hand." },
+      12: { short: "Short hops", phase: "Phase 4 · Hops, Touch & Weaning (Days 12-14)", focus: "Short Recall Hops to Your Hand", weaning: true, goal: "Celebrate confident tiny hops from the tabletop stand onto your hand.", steps: ["Confirm fans OFF, toilet lids closed, curtains drawn over glass.", "Hold your hand 4-6 inches from the stand and target a tiny hop or flutter.", "Click + give an extra-good treat on every landing.", "Serve pellets, chopped veggies, and water first; note solid intake."], videos: [["Video 11: Learning to Fly to Me (2:14)", "https://www.youtube.com/watch?v=iUWa0g5hfa0"], ["Video 12: Keeping Quaker From Flying Everywhere (0:59)", "https://www.youtube.com/watch?v=4KEHztOAOoA"]], tomorrow: "Day 13: Add 1-second gentle touch desensitization for future vet comfort." },
+      13: { short: "Gentle touch", phase: "Phase 4 · Hops, Touch & Weaning (Days 12-14)", focus: "Comfort with Gentle Touch", weaning: true, goal: "Build stress-free comfort with 1-second calm toe or back touches.", steps: ["While calm on your hand, touch one toe (or loosely cup around its back) for 1 second, release, and reward.", "Mix in 3-4 fun short recall hops from the stand.", "Back off immediately at any lean-away; never hold or restrain.", "Log morning weight and daytime solid eating progress."], videos: [["Video 13a: Building Deep Trust (2:38)", "https://www.youtube.com/watch?v=x3bzmM68aN8"]], tomorrow: "Day 14: Review two-week weight & weaning trends before Week 3." },
+      14: { short: "Weaning check", phase: "Phase 4 · Hops, Touch & Weaning (Days 12-14)", focus: "Day 14 Weaning & Progress Review", weaning: true, goal: "Check solid food growth, morning weight stability, and natural weaning.", steps: ["Review logs: is solid eating growing, weight steady, and formula interest tapering?", "Only drop a feed after 3 straight days of minimal intake with steady weight.", "Run two fun 5-min sessions mixing step-ups, short hops, and 1-sec touches.", "Serve pellets, veggies/sprouts, and fresh water (pull wet chop in 2-3 hrs)."], videos: [["Video 13b: Daily Training Routine (3:40)", "https://www.youtube.com/watch?v=Oc8SUlKtA24"], ["Short: Daily Training Routine (0:52)", "https://www.youtube.com/watch?v=CF3BMoU6-fQ"]], tomorrow: "Day 15 (Week 3 begins!): Pellet transition, stand stationing, and solo foraging." }
+    };
+
+    function getDayPlan(day) {
+      if (DAY_PLANS[day]) return DAY_PLANS[day];
+      if (day <= 21) {
+        return {
+          short: "Week 3 · Pellets",
+          phase: "Week 3 · Finishing Weaning & Stand Confidence (Days 15-21)",
+          focus: "Pellet Transition, Stand Play & Foraging",
+          weaning: day <= 16,
+          goal: "Transition smoothly to pellets & veggies while building solo stand confidence.",
+          steps: [
+            "Mix natural medium pellets (ZuPreem Natural Medium or HARI Tropican) with seeds/warm veggies (never pull seeds overnight until pellets are eaten).",
+            "Reward calm stationing on the tabletop neem playstand with sola wood balls and shredding toys.",
+            "Wrap a favorite seed loosely in plain unbleached paper for solo foraging.",
+            "Run two 5-min recall sessions away from the cage; drop a hand-feed only after 3 minimal days with steady weight."
+          ],
+          videos: [
+            ["Video 13b: Daily Training Routine (3:40)", "https://www.youtube.com/watch?v=Oc8SUlKtA24"],
+            ["Video 11: Learning to Fly to Me (2:14)", "https://www.youtube.com/watch?v=iUWa0g5hfa0"]
+          ],
+          tomorrow: day === 21 ? "Day 22 (Week 4 begins!): Longer 2-4 ft indoor recall, household socialization, and lukewarm baths." : `Day ${day + 1}: Keep building pellet acceptance, stand play, and steady morning weight.`
+        };
+      }
+      if (day <= 30) {
+        return {
+          short: "Week 4 · Recall",
+          phase: "Week 4 · Recall, Socialization & Quaker-Proofing (Days 22-30)",
+          focus: "Indoor Recall, Family Friendliness & Cage Manners",
+          weaning: false,
+          goal: "Grow 2-4 ft indoor recall, broaden family bonding, and prevent cage territoriality.",
+          steps: [
+            "Serve adult balance: 60-70% natural medium pellets, 20-30% fresh veggie chop/sprouts (pull in 3 hrs), ~10% rewards.",
+            "Practice 2-to-4-foot recall flights across a bird-proofed room (fans OFF, curtains drawn).",
+            "Let other family members run 2-minute target & treat sessions.",
+            "Invite out onto open door rather than reaching inside; rotate toys weekly; offer a shallow lukewarm bath dish or gentle upward mist."
+          ],
+          videos: [
+            ["Video 12: Keeping Quaker From Flying Everywhere (0:59)", "https://www.youtube.com/watch?v=4KEHztOAOoA"],
+            ["Video 13a: Building Deep Trust (2:38)", "https://www.youtube.com/watch?v=x3bzmM68aN8"]
+          ],
+          tomorrow: day === 30 ? "Day 31+: 30-day roadmap complete! Continue the ongoing daily adult rhythm." : `Day ${day + 1}: Keep up indoor recall, family treats, and fresh veggie chop.`
+        };
+      }
+      return {
+        short: "Adult Rhythm",
+        phase: "Ongoing Adult Rhythm (Day 31+)",
+        focus: "Balanced Diet, Recall & Enrichment",
+        weaning: false,
+        goal: "Maintain balanced daily nutrition, playful recall flights, and fresh chewing toys.",
+        steps: [
+          "Serve 60-70% pellets, 20-30% fresh veggie chop/sprouts (pull in 3 hrs), and fresh water.",
+          "Run two 5-minute recall, step-up, or foraging play sessions (fans OFF).",
+          "Rotate neem/sola chew toys and monitor clean droppings and bright energy."
+        ],
+        videos: [["Video 13b: Daily Training Routine (3:40)", "https://www.youtube.com/watch?v=Oc8SUlKtA24"]],
+        tomorrow: "Continue balanced meals, fresh water, and short joyful recall sessions."
+      };
+    }
+
+    const FOODS = [
+      { name: "Avocado", type: "toxic", note: "Fatal toxin (persin). Never feed even a tiny bite." },
+      { name: "Chocolate & Cocoa", type: "toxic", note: "Contains theobromine & caffeine; toxic to birds." },
+      { name: "Onion & Garlic", type: "toxic", note: "Damages red blood cells (raw or cooked)." },
+      { name: "Tea & Coffee (Caffeine)", type: "toxic", note: "Causes heart arrhythmia and hyperactivity; never allow sips." },
+      { name: "Apple / Pear / Plum Seeds & Fruit Pits", type: "toxic", note: "Contain cyanide compounds. Always remove all seeds and pits." },
+      { name: "Dairy (Milk, Curd, Paneer, Butter)", type: "toxic", note: "Parrots are lactose intolerant; causes digestive upset." },
+      { name: "Salt, Sugar, Oil, Masala, Fried Snacks", type: "toxic", note: "Hard on tiny kidneys and liver; keep human cooked food away." },
+      { name: "Plain Thawed Sweet Corn", type: "safe", note: "Soak frozen corn in boiling water 3-4 min, cool lukewarm, squish 4-5 kernels. Pull in 2-3 hrs." },
+      { name: "Natural Medium Pellets (ZuPreem / HARI Tropican)", type: "safe", note: "Long-term 60-70% base diet once weaned." },
+      { name: "Capsicum (Bell Pepper)", type: "safe", note: "Vitamin-rich daily chop staple; seeds inside bell pepper are safe." },
+      { name: "Carrot", type: "safe", note: "Finely grated or steamed slightly for babies; raw crunchy sticks for adults." },
+      { name: "Broccoli", type: "safe", note: "Raw or lightly steamed florets; rinse thoroughly." },
+      { name: "Green Peas & Green Beans", type: "safe", note: "Thawed/lightly blanched, unsalted. Great for weaning practice." },
+      { name: "Cucumber", type: "safe", note: "Hydrating crisp slice or finely diced." },
+      { name: "Sprouted Moong / Kala Chana", type: "safe", note: "Rinse super clean; serve fresh and remove within 2-3 hrs." },
+      { name: "Plain Boiled Sweet Potato", type: "safe", note: "No salt or butter; warm mash is great for transitioning babies." },
+      { name: "Coriander (Dhania) & Mint", type: "safe", note: "Wash thoroughly; great aromatic foraging greens." },
+      { name: "Sunflower Seeds", type: "treat", note: "High fat; reserve as high-value training rewards (~10% tier)." },
+      { name: "Safflower Seeds", type: "treat", note: "Great Quaker training treat; offer tiny portions." },
+      { name: "Guava (Seedless / Soft Flesh)", type: "treat", note: "Small cubes as a healthy fruit treat." },
+      { name: "Papaya", type: "treat", note: "Ripe plain cubes (remove black seeds)." },
+      { name: "Pomegranate", type: "treat", note: "A few arils are an exciting foraging reward (expect red stains!)." },
+      { name: "Seedless Apple", type: "treat", note: "Flesh only; strictly remove core and all seeds." },
+      { name: "Banana", type: "treat", note: "Tiny slice occasionally; high natural sugar." },
+      { name: "Mango Flesh", type: "treat", note: "Plain ripe flesh only; keep pit and skin away." },
+      { name: "Tomato Leaves / Stems", type: "toxic", note: "Nightshade greens are toxic; avoid altogether." },
+      { name: "Mushrooms", type: "toxic", note: "Can cause digestive and liver issues in parrots." }
+    ];
+
+    const GEAR_ITEMS = [
+      ["bar_spacing", "Bar spacing strictly 12 to 16 mm (1/2 to 5/8 in) max"],
+      ["cage_finish", "Baked non-toxic powder coat or 304 stainless steel (no regular paint)"],
+      ["latches", "Quaker-proof escape latches on main door and feeder doors"],
+      ["thermometer", "Digital food thermometer (38-41 C check) + 1 g kitchen gram scale"],
+      ["perches", "Natural neem perches in varied diameters (1/2 to 1 in)"],
+      ["playstand", "Tabletop playstand (neem wood / 304 stainless screws only, no brass/zinc)"],
+      ["toys", "Shredding & chew toys (sola wood balls, neem bark; cheap bells removed)"],
+      ["bowls", "Stainless steel coop cup bowls (easier to sanitize than plastic)"]
+    ];
+
+    function getIstNow() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utcMs + 5.5 * 3600000);
+    }
+
+    function computeTodayDayNum() {
+      const ist = getIstNow();
+      const y = ist.getFullYear(), m = ist.getMonth(), d = ist.getDate();
+      const todayMid = Date.UTC(y, m, d);
+      const [sy, sm, sd] = START_DATE_STR.split("-").map(Number);
+      const startMid = Date.UTC(sy, sm - 1, sd);
+      return Math.max(1, Math.floor((todayMid - startMid) / 86400000) + 1);
+    }
+
+    function formatDateForDay(dayNum) {
+      const [sy, sm, sd] = START_DATE_STR.split("-").map(Number);
+      const dt = new Date(Date.UTC(sy, sm - 1, sd + (dayNum - 1)));
+      return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    const TODAY_DAY = computeTodayDayNum();
+    let selectedDay = TODAY_DAY;
+
+    function storageKey(day) { return `quaker_hub_day_${day}`; }
+    function loadDayState(day) {
+      try { return JSON.parse(localStorage.getItem(storageKey(day)) || "{}"); } catch { return {}; }
+    }
+    function saveDayState(day, data) {
+      try { localStorage.setItem(storageKey(day), JSON.stringify(data)); } catch {}
+    }
+
+    function renderTopClock() {
+      const ist = getIstNow();
+      const timeStr = ist.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+      document.getElementById("topMeta").textContent = `DAY ${String(TODAY_DAY).padStart(2, "0")} · ${timeStr} IST`;
+    }
+
+    function renderDay(day) {
+      selectedDay = Math.max(1, Math.min(60, day));
+      const plan = getDayPlan(selectedDay);
+      const state = loadDayState(selectedDay);
+      const pct = Math.min(100, Math.round((selectedDay / 30) * 100));
+      const dateStr = formatDateForDay(selectedDay);
+
+      document.getElementById("dayBadge").textContent = `DAY ${String(selectedDay).padStart(2, "0")}`;
+      document.getElementById("heroFocus").textContent = plan.focus;
+      document.getElementById("heroPhase").textContent = `${dateStr} · ${plan.phase}`;
+      document.getElementById("progFill").style.width = `${pct}%`;
+      document.getElementById("progLeft").textContent = selectedDay <= 30 ? `DAY ${selectedDay} OF 30 · ${pct}%` : `DAY ${selectedDay} · ADULT CARE`;
+      document.getElementById("progRight").textContent = selectedDay === TODAY_DAY ? "TODAY (IST)" : (selectedDay < TODAY_DAY ? "PAST DAY" : "UPCOMING");
+
+      const stats = plan.weaning
+        ? [["DAY", selectedDay <= 30 ? `${String(selectedDay).padStart(2, "0")}/30` : `${selectedDay}`], ["TEMP", "39°C"], ["PORTION", "8-12 ml"], ["CUTOFFS", "9A / 11P"]]
+        : [["DAY", selectedDay <= 30 ? `${String(selectedDay).padStart(2, "0")}/30` : `${selectedDay}`], ["PELLETS", "60-70%"], ["VEGGIES", "20-30%"], ["REWARDS", "~10%"]];
+      document.getElementById("telemetryBar").innerHTML = stats.map(([k, v]) =>
+        `<div class="stat"><div class="stat-k">${k}</div><div class="stat-v">${v}</div></div>`
+      ).join("");
+
+      document.getElementById("middayGoal").textContent = plan.goal;
+      document.getElementById("middaySteps").innerHTML = plan.steps.map(s => `<li>${s}</li>`).join("");
+
+      const checks = plan.weaning ? [
+        ["crop_am", "AM Crop Flat & Empty", "Feel crop pouch before feeding; if still full, skip & call vet"],
+        ["am_feed", "Morning Hand-Feed (< 9:00 AM)", "NutriBird 1:3 at 39°C (38-41°C), 8-12 ml by crop feel"],
+        ["bowls", "Fresh Water, Seeds & Soft Food", "Set warm thawed sweet corn/veggies; pull wet food after 2-3 hrs"],
+        ["midday", `Midday Focus: ${plan.focus}`, plan.goal],
+        ["pm_feed", "Night Hand-Feed (< 11:00 PM)", "Fresh mix at 39°C, 8-12 ml, wipe beak & hot-wash syringe"],
+        ["sleep", "Quiet Dark Sleep (10-12 hrs)", "Clear wet food, ceiling fans OFF, dim lights"]
+      ] : [
+        ["am_bowls", "Morning Water, Pellets & Chop", "Uncover calmly; check droppings; pull wet chop after 3 hrs"],
+        ["midday", `Midday Focus: ${plan.focus}`, plan.goal],
+        ["enrichment", "Toys & Foraging Check", "Rotate neem/sola chew toys; check clean water"],
+        ["sleep", "Bedtime Wind-Down (< 11:00 PM)", "Clear wet chop, leave pellets & water, 10-12 hrs dark sleep"]
+      ];
+
+      const listEl = document.getElementById("dailyChecklist");
+      listEl.innerHTML = checks.map(([id, main, sub]) => {
+        const checked = !!state[id];
+        return `<label class="check-item ${checked ? "done" : ""}">
+          <input type="checkbox" data-cid="${id}" ${checked ? "checked" : ""}>
+          <div><div class="check-main">${main}</div><div class="check-sub">${sub}</div></div>
+        </label>`;
+      }).join("");
+
+      listEl.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const cur = loadDayState(selectedDay);
+          cur[cb.dataset.cid] = cb.checked;
+          saveDayState(selectedDay, cur);
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+        });
+      });
+
+      const fieldMap = [["amMl","am_ml"],["amTemp","am_temp"],["weightG","weight_g"],["pmMl","pm_ml"],["pmTemp","pm_temp"],["solidsIn","solids"],["notesIn","notes"]];
+      fieldMap.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        el.value = state[key] ?? "";
+        el.oninput = () => {
+          const cur = loadDayState(selectedDay);
+          cur[key] = el.value;
+          saveDayState(selectedDay, cur);
+        };
+      });
+
+      document.getElementById("todayVideos").innerHTML = plan.videos.map(([title, url]) =>
+        `<a class="video-link" href="${url}" target="_blank" rel="noopener"><span><span class="video-play">&#9656;</span>${title}</span><span style="color:var(--muted);font-size:12px;">YouTube &rarr;</span></a>`
+      ).join("");
+
+      document.getElementById("tomorrowNote").textContent = plan.tomorrow;
+      renderDayGrid();
+    }
+
+    function renderDayGrid() {
+      const grid = document.getElementById("dayGrid");
+      let html = "";
+      for (let d = 1; d <= 30; d++) {
+        const p = getDayPlan(d);
+        const cls = ["day-tile", d === selectedDay ? "current" : "", d === TODAY_DAY ? "today-mark" : ""].join(" ");
+        html += `<button type="button" class="${cls}" data-jump="${d}">
+          <div class="day-tile-num">Day ${String(d).padStart(2, "0")}</div>
+          <div class="day-tile-lbl">${p.short}</div>
+        </button>`;
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          renderDay(Number(btn.dataset.jump));
+          switchTab("today");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `tab-${name}`));
+    }
+
+    document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("prevDayBtn").addEventListener("click", () => renderDay(selectedDay - 1));
+    document.getElementById("nextDayBtn").addEventListener("click", () => renderDay(selectedDay + 1));
+    document.getElementById("jumpTodayBtn").addEventListener("click", () => renderDay(TODAY_DAY));
+
+    document.getElementById("copyLogBtn").addEventListener("click", async () => {
+      const s = loadDayState(selectedDay);
+      const parts = [`Day ${selectedDay} (${formatDateForDay(selectedDay)}) Blue Quaker log:`];
+      if (s.crop_am) parts.push("AM crop empty");
+      if (s.am_ml) parts.push(`AM feed ${s.am_ml} ml` + (s.am_temp ? ` at ${s.am_temp} C` : ""));
+      if (s.pm_ml) parts.push(`PM feed ${s.pm_ml} ml` + (s.pm_temp ? ` at ${s.pm_temp} C` : ""));
+      if (s.weight_g) parts.push(`Weight ${s.weight_g} g`);
+      if (s.solids) parts.push(`Solids: ${s.solids}`);
+      if (s.notes) parts.push(`Notes: ${s.notes}`);
+      const text = parts.join(" | ");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Log copied — paste into OpenBot chat");
+      } catch {
+        showToast(text);
+      }
+    });
+
+    document.getElementById("clearDayBtn").addEventListener("click", () => {
+      localStorage.removeItem(storageKey(selectedDay));
+      renderDay(selectedDay);
+      showToast(`Day ${selectedDay} checklist reset`);
+    });
+
+    // Quick Timers
+    const timers = {};
+    document.querySelectorAll("[data-timer]").forEach(btn => {
+      const key = btn.dataset.timer;
+      const total = Number(btn.dataset.secs);
+      let rem = total;
+      const out = document.getElementById(`t-${key}`);
+      const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      btn.addEventListener("click", () => {
+        if (timers[key]) {
+          clearInterval(timers[key]);
+          timers[key] = null;
+          rem = total;
+          out.textContent = fmt(rem);
+          btn.classList.remove("running");
+          btn.textContent = `Start ${Math.floor(total/60)}m ${String(total%60).padStart(2,"0")}s`;
+          return;
+        }
+        btn.classList.add("running");
+        btn.textContent = "Reset Timer";
+        timers[key] = setInterval(() => {
+          rem -= 1;
+          out.textContent = fmt(Math.max(0, rem));
+          if (rem <= 0) {
+            clearInterval(timers[key]);
+            timers[key] = null;
+            btn.classList.remove("running");
+            btn.textContent = "Done · Restart";
+            showToast(key === "corn" ? "Sweet corn soak done — drain & cool!" : "Training burst complete — end on a win!");
+          }
+        }, 1000);
+      });
+    });
+
+    function updatePullFoodDisplay() {
+      const saved = localStorage.getItem("quaker_hub_pull_at");
+      document.getElementById("t-pull").textContent = saved || "--:-- IST";
+    }
+    document.getElementById("pullFoodBtn").addEventListener("click", () => {
+      const ist = getIstNow();
+      const pull = new Date(ist.getTime() + 150 * 60000);
+      const lbl = pull.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }) + " IST";
+      localStorage.setItem("quaker_hub_pull_at", lbl);
+      updatePullFoodDisplay();
+      showToast(`Remove wet food by ${lbl}`);
+    });
+
+    // Food Checker
+    let activeFilter = "all";
+    function renderFoods() {
+      const q = (document.getElementById("foodSearch").value || "").trim().toLowerCase();
+      const rows = FOODS.filter(f => {
+        if (activeFilter !== "all" && f.type !== activeFilter) return false;
+        if (q && !(`${f.name} ${f.note}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const el = document.getElementById("foodList");
+      if (!rows.length) {
+        el.innerHTML = `<div style="padding:16px 0;font-size:13px;color:var(--muted);">No match found. When unsure about a food, skip it until verified avian-safe.</div>`;
+        return;
+      }
+      el.innerHTML = rows.map(f => {
+        const badgeLbl = f.type === "toxic" ? "TOXIC · NEVER" : (f.type === "treat" ? "TREAT (~10%)" : "SAFE DAILY");
+        return `<div class="food-row">
+          <div><div class="food-name">${f.name}</div><div class="food-note">${f.note}</div></div>
+          <span class="badge ${f.type}">${badgeLbl}</span>
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("foodSearch").addEventListener("input", renderFoods);
+    document.querySelectorAll("#foodFilters .pill").forEach(p => {
+      p.addEventListener("click", () => {
+        activeFilter = p.dataset.filter;
+        document.querySelectorAll("#foodFilters .pill").forEach(x => x.classList.toggle("active", x === p));
+        renderFoods();
+      });
+    });
+
+    // Temp Checker
+    const tempSlider = document.getElementById("tempSlider");
+    function updateTemp() {
+      const v = Number(tempSlider.value);
+      document.getElementById("tempVal").textContent = `${v.toFixed(1)}°C`;
+      const vd = document.getElementById("tempVerdict");
+      const ad = document.getElementById("tempAdvice");
+      if (v > 41) {
+        vd.textContent = "TOO HOT · CROP BURN RISK";
+        vd.style.color = "var(--red)";
+        ad.textContent = "Do NOT feed above 41°C. Stir thoroughly and cool the cup in a shallow bowl of cold water.";
+      } else if (v < 38) {
+        vd.textContent = "TOO COLD · CROP STASIS RISK";
+        vd.style.color = "var(--amber)";
+        ad.textContent = "Too cool (< 38°C) slows digestion. Set the cup in a bowl of hot water and stir back to 39°C. Never microwave.";
+      } else {
+        vd.textContent = v === 39 ? "OPTIMAL · IDEAL 39°C" : "SAFE RANGE (38-41°C)";
+        vd.style.color = "var(--green)";
+        ad.textContent = "Safe to feed! Stir well for even heat, pause every 1-2 ml, and stop when the crop feels softly full.";
+      }
+    }
+    tempSlider.addEventListener("input", updateTemp);
+
+    // Gear Checklist
+    function renderGear() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("quaker_hub_gear") || "{}"); } catch {}
+      const el = document.getElementById("gearChecklist");
+      el.innerHTML = GEAR_ITEMS.map(([id, text]) => `
+        <label class="check-item ${saved[id] ? "done" : ""}">
+          <input type="checkbox" data-gid="${id}" ${saved[id] ? "checked" : ""}>
+          <div class="check-main">${text}</div>
+        </label>
+      `).join("");
+      el.querySelectorAll("input").forEach(cb => {
+        cb.addEventListener("change", () => {
+          saved[cb.dataset.gid] = cb.checked;
+          try { localStorage.setItem("quaker_hub_gear", JSON.stringify(saved)); } catch {}
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+        });
+      });
+    }
+
+    // Init
+    renderTopClock();
+    setInterval(renderTopClock, 30000);
+    renderDay(TODAY_DAY);
+    renderFoods();
+    updateTemp();
+    updatePullFoodDisplay();
+    renderGear();
+  </script>
+</body>
+</html>
