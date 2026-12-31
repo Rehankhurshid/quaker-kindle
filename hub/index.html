@@ -33,7 +33,6 @@
     }
     a { color: inherit; }
     button, input { font-family: inherit; }
-
     /* Top Obsidian Bar */
     .topbar {
       position: sticky;
@@ -73,7 +72,6 @@
       color: #a2a3a5;
       text-align: right;
     }
-
     /* Tabs */
     .nav-wrap {
       background: #0d0e11;
@@ -104,7 +102,6 @@
       color: #fff;
       border-bottom-color: var(--red);
     }
-
     /* Main Container */
     .wrap {
       max-width: 780px;
@@ -113,7 +110,6 @@
     }
     .panel { display: none; }
     .panel.active { display: block; }
-
     /* Hero Strip */
     .hero {
       background: var(--black);
@@ -182,7 +178,6 @@
       text-transform: uppercase;
       color: #8e9094;
     }
-
     /* Telemetry Strip */
     .telemetry {
       display: grid;
@@ -210,7 +205,6 @@
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-
     /* Sections */
     .section {
       padding: 22px 18px;
@@ -231,7 +225,6 @@
       margin: 0 0 12px;
       letter-spacing: -0.01em;
     }
-
     /* Callout / Focus Box */
     .focus-box {
       background: var(--surface);
@@ -259,7 +252,6 @@
       color: var(--ink-2);
     }
     ul.clean li:last-child { margin-bottom: 0; }
-
     /* Interactive Checklist */
     .check-list {
       display: flex;
@@ -299,7 +291,6 @@
       color: var(--muted);
       margin-top: 2px;
     }
-
     /* Log Inputs */
     .log-grid {
       display: grid;
@@ -330,7 +321,6 @@
       border-color: var(--ink);
     }
     .field.full { grid-column: 1 / -1; }
-
     /* Buttons */
     .btn-row {
       display: flex;
@@ -365,7 +355,6 @@
       background: var(--red);
       border-color: var(--red);
     }
-
     /* Timers */
     .timer-grid {
       display: grid;
@@ -402,7 +391,6 @@
       background: var(--red);
       border-color: var(--red);
     }
-
     /* Videos */
     .video-list {
       border-top: 1px solid var(--border);
@@ -423,8 +411,7 @@
       margin-right: 10px;
       font-weight: 700;
     }
-
-    /* 30-Day Grid */
+    /* 42-Day Grid */
     .day-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -459,7 +446,6 @@
       margin-top: 3px;
       line-height: 1.25;
     }
-
     /* Food Lookup */
     .search-input {
       width: 100%;
@@ -520,37 +506,15 @@
     .badge.safe { background: #dcfce7; color: #166534; }
     .badge.treat { background: #fef3c7; color: #92400e; }
     .badge.toxic { background: #fee2e2; color: #991b1b; }
-
-    /* Temp Slider */
-    .temp-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius);
-    }
-    .temp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-    .temp-num {
-      font-size: 28px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .temp-verdict {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .temp-slider {
-      width: 100%;
-      accent-color: var(--ink);
-      margin: 6px 0;
-    }
-
+    .day-tile, .field, .stat {min-width:0; overflow-wrap:anywhere}
+    .day-grid {grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+    .timer-grid {grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+    .log-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #archive {margin:16px 0; color:var(--ink-2); font-size:14px; line-height:1.6}
+    #archive summary {cursor:pointer;font-weight:600}
+    #archive div {white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid var(--border)}
+    .focus-box,.hero,.check-sub,.video-link {overflow-wrap:anywhere}
+    @media(max-width:450px){.nav button{padding:12px 5px;font-size:10px}.hero-top{flex-wrap:wrap;gap:10px}.day-grid{grid-template-columns:1fr 1fr!important}}
     /* Spec Table */
     table.specs {
       width: 100%;
@@ -571,7 +535,6 @@
       text-transform: uppercase;
       color: var(--ink);
     }
-
     /* Safety Cards */
     .alert-card {
       border: 1px solid var(--border);
@@ -602,7 +565,6 @@
       font-size: 13px;
       color: var(--ink-2);
     }
-
     .footer {
       max-width: 780px;
       margin: 0 auto;
@@ -615,7 +577,6 @@
       gap: 10px;
       border-top: 1px solid var(--border);
     }
-
     .toast {
       position: fixed;
       bottom: 20px;
@@ -634,7 +595,6 @@
       z-index: 90;
     }
     .toast.show { opacity: 1; }
-
     @media (max-width: 600px) {
       .telemetry { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(2) { border-right: 0; }
@@ -657,13 +617,12 @@
     <div class="nav-wrap">
       <nav class="nav" aria-label="Hub Sections">
         <button type="button" class="active" data-tab="today">Today</button>
-        <button type="button" data-tab="plan">30-Day Plan</button>
+        <button type="button" data-tab="plan">42-Day Plan</button>
         <button type="button" data-tab="feed">Feed &amp; Food</button>
         <button type="button" data-tab="safety">Safety</button>
       </nav>
     </div>
   </header>
-
   <main class="wrap">
     <!-- TAB 1: TODAY -->
     <section id="tab-today" class="panel active">
@@ -680,13 +639,11 @@
         <div class="hero-sub" id="heroPhase"></div>
         <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
         <div class="prog-meta">
-          <span id="progLeft">DAY 1 OF 30</span>
+          <span id="progLeft">DAY 1 OF 42</span>
           <span id="progRight">IST LIVE</span>
         </div>
       </div>
-
       <div class="telemetry" id="telemetryBar"></div>
-
       <div class="section">
         <div class="focus-box">
           <div class="eyebrow red">ACTIVE FOCUS</div>
@@ -694,36 +651,18 @@
           <ul class="clean" id="middaySteps"></ul>
         </div>
       </div>
-
       <div class="section">
         <div class="eyebrow">HANDLE TODAY</div>
         <h2 class="sec-title">Daily Checklist &amp; Care Log</h2>
         <div class="check-list" id="dailyChecklist"></div>
-
         <div class="log-grid">
-          <div class="field">
-            <label for="amMl">AM Feed (ml)</label>
-            <input id="amMl" type="number" step="0.5" min="0" max="25" placeholder="8-12">
-          </div>
-          <div class="field">
-            <label for="amTemp">AM Temp (&deg;C)</label>
-            <input id="amTemp" type="number" step="0.1" min="35" max="45" placeholder="39.0">
-          </div>
           <div class="field">
             <label for="weightG">Weight (g)</label>
             <input id="weightG" type="number" step="1" min="40" max="200" placeholder="grams">
           </div>
           <div class="field">
-            <label for="pmMl">PM Feed (ml)</label>
-            <input id="pmMl" type="number" step="0.5" min="0" max="25" placeholder="8-12">
-          </div>
-          <div class="field">
-            <label for="pmTemp">PM Temp (&deg;C)</label>
-            <input id="pmTemp" type="number" step="0.1" min="35" max="45" placeholder="39.0">
-          </div>
-          <div class="field">
             <label for="solidsIn">Solids Eaten</label>
-            <input id="solidsIn" type="text" placeholder="Seeds, sweet corn">
+            <input id="solidsIn" type="text" placeholder="Swallowed, shredded or unsure">
           </div>
           <div class="field full">
             <label for="notesIn">Mood / Training Notes</label>
@@ -732,41 +671,34 @@
         </div>
         <div class="btn-row">
           <button type="button" class="btn" id="copyLogBtn">Copy Log for Bird Guide</button>
-          <button type="button" class="btn secondary" id="clearDayBtn">Reset Day</button>
+          <button type="button" class="btn secondary" id="clearDayBtn">Reset checks only</button>
         </div>
+        <details id="archive" hidden><summary>Earlier care logs · read only</summary><div id="oldLogs"></div></details>
       </div>
-
       <div class="section">
         <div class="eyebrow">BUILT-IN TOOLS</div>
         <h2 class="sec-title">Quick Timers</h2>
         <div class="timer-grid">
           <div class="timer-card">
-            <div class="eyebrow">CORN SOAK</div>
-            <div class="timer-readout" id="t-corn">03:30</div>
-            <button type="button" class="timer-btn" data-timer="corn" data-secs="210">Start 3m 30s</button>
-          </div>
-          <div class="timer-card">
             <div class="eyebrow">TRAINING BURST</div>
-            <div class="timer-readout" id="t-train">04:00</div>
-            <button type="button" class="timer-btn" data-timer="train" data-secs="240">Start 4m 00s</button>
+            <div class="timer-readout" id="t-train">02:00</div>
+            <button type="button" class="timer-btn" data-timer="train" data-secs="120">Start 2m 00s</button>
           </div>
           <div class="timer-card">
             <div class="eyebrow">PULL WET FOOD</div>
-            <div class="timer-readout" id="t-pull" style="font-size:18px;padding-top:5px;">--:-- IST</div>
-            <button type="button" class="timer-btn" id="pullFoodBtn">Served Now (+2.5h)</button>
+            <div class="timer-readout" id="t-pull" style="font-size:18px;padding-top:5px;">9:00 AM IST</div>
+            <p>Clear sooner in heat.</p>
           </div>
         </div>
       </div>
-
       <div class="section">
-        <div class="eyebrow">WATCH TODAY · PARROT WIZARD</div>
+        <div class="eyebrow">WATCH TODAY</div>
         <h2 class="sec-title">Matched Training Videos</h2>
         <div class="video-list" id="todayVideos"></div>
         <div class="btn-row">
-          <a class="btn secondary" href="https://youtube.com/playlist?list=PL7r8khfXHubuk6-hIwTcetGq538fRRdqT" target="_blank" rel="noopener">Full 30-Day Playlist &rarr;</a>
+          <a class="btn secondary" href="https://youtube.com/playlist?list=PL7r8khfXHubuk6-hIwTcetGq538fRRdqT" target="_blank" rel="noopener">Training playlist &rarr;</a>
         </div>
       </div>
-
       <div class="section">
         <div class="focus-box dark">
           <div class="eyebrow">UP NEXT · TOMORROW</div>
@@ -774,102 +706,73 @@
         </div>
       </div>
     </section>
-
-    <!-- TAB 2: 30-DAY PLAN -->
+    <!-- TAB 2: 42-DAY PLAN -->
     <section id="tab-plan" class="panel">
       <div class="section">
-        <div class="eyebrow">FIRST-MONTH ROADMAP</div>
-        <h2 class="sec-title">30-Day Care &amp; Bonding Timeline</h2>
-        <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Tap any day below to open its exact routine, checklist, and videos.</p>
+        <div class="eyebrow">SIX-WEEK PLAN</div>
+        <h2 class="sec-title">42-Day Care &amp; Bonding Timeline</h2>
+        <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Choose a day for its checklist and video. Google Calendar is the master schedule. This offline plan does not sync changes.</p>
         <div class="day-grid" id="dayGrid"></div>
       </div>
-
       <div class="section">
         <div class="eyebrow">CORE PRINCIPLES</div>
-        <h2 class="sec-title">The 5 Golden Rules for Quakers</h2>
+        <h2 class="sec-title">Six daily principles</h2>
         <div class="grid-2">
-          <div class="card"><h4>1. Never Withhold Formula</h4><p>A 2.5-month-old baby needs full morning and night nutrition. Use tiny solid snacks in the afternoon for training.</p></div>
-          <div class="card"><h4>2. Always Respect a &ldquo;No&rdquo;</h4><p>If your bird leans away, opens its beak, or lunges, back off at once. Pushing through warnings builds biting habits.</p></div>
-          <div class="card"><h4>3. Short Upbeat Bursts</h4><p>Two 4-minute sessions ending on a win build far more trust than one long 20-minute drill.</p></div>
-          <div class="card"><h4>4. Track Morning Weight</h4><p>Weighing before the morning feed catches slow eating days early during weaning.</p></div>
-          <div class="card"><h4>5. Protect 10-12h Dark Sleep</h4><p>Well-rested Quakers stay playful and gentle; overtired ones turn loud and nippy.</p></div>
-          <div class="card"><h4>6. Handle Nips Calmly</h4><p>Never yelp or flick the beak. Gently set your Quaker on a stand for 15 seconds and redirect to a wooden chew toy.</p></div>
+          <div class="card"><h4>1. Regular meals</h4><p>Fully weaned. No routine formula or syringe feeding. Keep familiar dry pellets and clean water available. Never withhold a meal for training.</p></div>
+          <div class="card"><h4>2. Respect his choice</h4><p>Offer a still hand. Only scratch his head or cheek if invited. Pause and wait. Avoid back, belly, wings and tail.</p></div>
+          <div class="card"><h4>3. One short session</h4><p>One voluntary session of 1–2 minutes. One win is enough. If he leans away, stop. Repeat an easier step next time.</p></div>
+          <div class="card"><h4>4. Morning weight</h4><p>Weigh on Thursdays before breakfast and more often during diet changes. Zero the scale with its perch. Record grams. Feed on time even if he declines.</p></div>
+          <div class="card"><h4>5. Quiet sleep</h4><p>Keep the room dark, quiet and ventilated from 8 pm to 8 am.</p></div>
+          <div class="card"><h4>6. Recall on cue</h4><p>Wait for calm feet. Say “Come” once, then offer your arm. Click and reward the landing. If he jumps early, let him land safely and practise an easier pause.</p></div>
         </div>
       </div>
     </section>
-
     <!-- TAB 3: FEED & FOOD -->
     <section id="tab-feed" class="panel">
       <div class="section">
         <div class="eyebrow">INSTANT LOOKUP</div>
-        <h2 class="sec-title">Safe vs. Toxic Food Checker</h2>
+        <h2 class="sec-title">Food guide</h2>
         <input type="search" id="foodSearch" class="search-input" placeholder="Search a food (e.g. avocado, corn, apple, broccoli, milk, papaya)...">
         <div class="filter-pills" id="foodFilters">
           <button type="button" class="pill active" data-filter="all">All</button>
-          <button type="button" class="pill" data-filter="safe">Safe Daily</button>
-          <button type="button" class="pill" data-filter="treat">Rewards (~10%)</button>
-          <button type="button" class="pill" data-filter="toxic">Toxic (Never)</button>
+          <button type="button" class="pill" data-filter="safe">Food options</button>
+          <button type="button" class="pill" data-filter="treat">Small rewards</button>
+          <button type="button" class="pill" data-filter="toxic">Avoid</button>
         </div>
         <div class="food-list" id="foodList"></div>
       </div>
-
       <div class="section">
-        <div class="eyebrow">HAND-FEEDING TELEMETRY</div>
-        <h2 class="sec-title">Formula Temperature Check</h2>
-        <div class="temp-box">
-          <div class="temp-header">
-            <div class="temp-num" id="tempVal">39.0&deg;C</div>
-            <div class="temp-verdict" id="tempVerdict" style="color:var(--green);">OPTIMAL (IDEAL 39&deg;C)</div>
-          </div>
-          <input type="range" id="tempSlider" class="temp-slider" min="34" max="45" step="0.5" value="39">
-          <div id="tempAdvice" style="font-size:13px;color:var(--ink-2);margin-top:6px;">Safe range is strictly 38&deg;C to 41&deg;C. Stir well to eliminate hot spots and never microwave formula.</div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="eyebrow">PRECISION SPECS</div>
-        <h2 class="sec-title">Hand-Feeding &amp; Syringe Angle</h2>
-        <div style="background:var(--surface);border:1px solid var(--border);padding:16px;margin-bottom:16px;text-align:center;">
-          <svg viewBox="0 0 420 130" width="100%" style="max-width:420px;height:auto;display:block;margin:0 auto;" aria-label="Syringe angle diagram">
-            <rect x="0" y="0" width="420" height="130" fill="#f4f4f4"/>
-            <text x="16" y="22" font-size="10" font-weight="700" fill="#5c5e62" letter-spacing="1.2">YOUR LEFT (BIRD'S RIGHT = FOOD PIPE)</text>
-            <text x="248" y="22" font-size="10" font-weight="700" fill="#5c5e62" letter-spacing="1.2">YOUR RIGHT (ENTRY SIDE)</text>
-            <circle cx="210" cy="76" r="34" fill="#ffffff" stroke="#171a20" stroke-width="2.5"/>
-            <circle cx="198" cy="68" r="3" fill="#171a20"/>
-            <circle cx="222" cy="68" r="3" fill="#171a20"/>
-            <polygon points="210,74 198,87 222,87" fill="#d9dadb" stroke="#171a20" stroke-width="2"/>
-            <path d="M196 90 C190 105, 190 116, 192 124" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <line x1="330" y1="68" x2="218" y2="83" stroke="#e82127" stroke-width="5" stroke-linecap="round"/>
-            <line x1="332" y1="68" x2="365" y2="63" stroke="#171a20" stroke-width="8" stroke-linecap="round"/>
-            <text x="16" y="118" font-size="11" font-weight="700" fill="#15803d">Esophagus (Food Pipe)</text>
-            <text x="255" y="118" font-size="11" font-weight="700" fill="#e82127">Aim Gently Right &rarr; Left</text>
-          </svg>
-        </div>
-        <table class="specs">
-          <tr><td>Crop First</td><td>Morning crop MUST feel flat and empty before feeding. Never layer fresh mix over old food.</td></tr>
-          <tr><td>Mix Ratio</td><td>2 tsp NutriBird + freshly boiled water; stir smooth with zero lumps (Paper Boat juice thickness).</td></tr>
-          <tr><td>Portion</td><td>8 to 12 ml by crop feel (do not force 15 ml). Pause every 1-2 ml so your bird breathes easily.</td></tr>
-          <tr><td>Sweet Corn</td><td>Soak 1-2 tbsp plain frozen sweet corn in boiling water 3-4 min, drain, cool to lukewarm, squish 4-5 kernels. Pull after 2-3 hrs.</td></tr>
-          <tr><td>Weaning</td><td>Abundance weaning: keep daytime solids available; drop a hand-feed only after 3 straight days of minimal intake with steady weight.</td></tr>
-          <tr><td>Adult Goal</td><td>60-70% natural medium pellets (ZuPreem Natural Medium or HARI Tropican), 20-30% veggies/sprouts, ~10% seeds/fruit.</td></tr>
-        </table>
+        <h2 class="sec-title">Everyday meals</h2>
+        <ul class="clean">
+          <li>At 8 am, wash bowls and offer fresh water and familiar complete pellets. Keep both available. Check what he actually swallows.</li>
+          <li>Aim for approximately 75% complete pellets. Most of the remainder can be vegetables. Keep fruit and training treats small. Keep familiar food until he reliably eats any new pellets.</li>
+          <li>Serve washed vegetables separately at 8:10 am. Clear by 9 am or earlier in heat. Discard leftovers and wash the dish.</li>
+          <li>Optional moong for Saturday: rinse and soak in the fridge overnight on Friday. Drain, rinse, boil in fresh water until completely soft, mash and cool. Skip if not prepared. No raw sprouts or uncooked beans.</li>
+          <li>Ask an avian vet about his healthy weight, major dietary changes, assisted feeding, supplements and medicines. Only give prescribed medicines as directed.</li>
+        </ul>
       </div>
     </section>
-
     <!-- TAB 4: SAFETY -->
     <section id="tab-safety" class="panel">
       <div class="section">
         <div class="alert-card">
-          <div class="eyebrow red">EMERGENCY VET RED FLAGS</div>
-          <h2 class="sec-title" style="margin-bottom:8px;">Stop Feeding &amp; Call Avian Vet Immediately</h2>
+          <div class="eyebrow red">AVIAN VET</div>
+          <h2 class="sec-title">Get emergency veterinary care immediately</h2>
           <ul class="clean">
-            <li><strong>Crop still full in the morning:</strong> Skip morning feed, offer a few drops of plain warm water only, keep warm, and call an avian vet (possible crop stasis / sour crop).</li>
-            <li><strong>Coughing, sneezing, or clicking breaths:</strong> Stop feeding immediately, keep upright and warm (possible aspiration).</li>
-            <li><strong>Fluffed &amp; sleepy during active hours:</strong> Sitting on cage floor, tail bobbing with each breath, watery droppings, or &gt;5-10% weight drop.</li>
+            <li>Difficulty breathing or pronounced tail bobbing with each breath.</li>
+            <li>Collapse, severe weakness or sitting weakly on the cage floor.</li>
+            <li>Active bleeding, suspected poisoning, pet bite or toxic fumes.</li>
+            <li>Suspected aspiration or a persistently distended, non-emptying crop.</li>
           </ul>
+          <h3>Call an avian vet promptly</h3>
+          <ul class="clean">
+            <li>Eating less than usual or producing fewer droppings.</li>
+            <li>Unexplained weight loss, persistent puffing, unusual sleepiness or reduced activity.</li>
+            <li>Abnormal crop swelling or repeated regurgitation.</li>
+          </ul>
+          <p>Keep him calm and minimise handling. Never force food or water, massage the crop or administer unprescribed medicine.</p>
         </div>
       </div>
-
       <div class="section">
         <div class="eyebrow">HOME &amp; AIR PROTOCOL</div>
         <h2 class="sec-title">Zero-Tolerance Hazards</h2>
@@ -877,21 +780,19 @@
           <div class="card"><h4>Ceiling Fans OFF</h4><p>Switch fans fully off and wait for blades to stop before opening the cage door. Close toilet lids and draw curtains over large glass.</p></div>
           <div class="card"><h4>No Toxic Fumes</h4><p>Keep far from Teflon/non-stick cookware, cooking smoke, agarbatti (incense), dhoop, mosquito coils/vaporizers, perfumes, and bleach.</p></div>
           <div class="card"><h4>Safe Metals Only</h4><p>No brass, zinc, or galvanized wire (causes heavy metal poisoning). Use uncoated 304 stainless steel or untreated neem wood only.</p></div>
-          <div class="card"><h4>Toy Checks</h4><p>Snip off cheap small bells (sharp clappers trap toes/beaks) and trim frayed cotton rope threads regularly.</p></div>
+          <div class="card"><h4>Toy checks</h4><p>Remove and replace frayed or damaged rope toys and perches. Remove unsafe clips, loops, bells and swallowable pieces.</p></div>
         </div>
       </div>
-
       <div class="section">
         <div class="eyebrow">BEHAVIOR DECODER</div>
         <h2 class="sec-title">Quaker Body Language</h2>
         <table class="specs">
           <tr><td>Relaxed</td><td>Slightly fluffed, one foot tucked up, soft chirps, quiet beak grinding before sleep &rarr; feels safe.</td></tr>
-          <tr><td>Curious</td><td>Smooth feathers, leaning slightly forward, bright eyes &rarr; ideal window for a 3-5 min training burst.</td></tr>
+          <tr><td>Curious</td><td>Smooth feathers, leaning slightly forward, bright eyes &rarr; ideal window for a 1–2 min training burst.</td></tr>
           <tr><td>Saying &ldquo;No&rdquo;</td><td>Rapid eye pinning, slicked feathers, crouching with open beak, lunging &rarr; back off calmly; pause 5 min.</td></tr>
-          <tr><td>Unwell</td><td>Fluffed and sleepy midday, cage floor sitting, tail bobbing &rarr; keep warm, check crop, call avian vet.</td></tr>
+          <tr><td>Unwell</td><td>Call an avian vet promptly for unusual lethargy. Laboured breathing or weakness on the cage floor needs emergency care now.</td></tr>
         </table>
       </div>
-
       <div class="section">
         <div class="eyebrow">SETUP VERIFICATION</div>
         <h2 class="sec-title">Cage &amp; Gear Checklist</h2>
@@ -899,90 +800,748 @@
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <span><strong>BLUE QUAKER · HUB</strong> &middot; Local browser storage (zero personal data online)</span>
+    <span><strong>BLUE QUAKER · HUB</strong> &middot; Local browser storage (logs stay on this device)</span>
   </footer>
-
   <div class="toast" id="toast"></div>
-
   <script>
-    const START_DATE_STR = "2026-12-14";
-    const PLAYLIST_URL = "https://youtube.com/playlist?list=PL7r8khfXHubuk6-hIwTcetGq538fRRdqT";
-
-    const DAY_PLANS = {
-      1: { short: "Decompress", phase: "Phase 1 · Decompress & Feel Safe (Days 1-3)", focus: "Calm Arrival & Quiet Settling", weaning: true, goal: "Keep the room calm and steady while your Quaker adjusts.", steps: ["Keep cage at eye level away from drafts, kitchen fumes, and commotion.", "Talk softly during hand-feeds so your voice signals calm safety.", "Offer fresh water, seeds, and lukewarm thawed sweet corn (pull in 2-3 hrs).", "No grabbing, cornering, or forcing fingers under its belly."], videos: [["Video 1: What Is This New Parrot? (1:19)", "https://www.youtube.com/watch?v=qE36Bnkbc9M"], ["Video 2: New Quaker Starting to Settle In (0:54)", "https://www.youtube.com/watch?v=tf9dj80E0_E"]], tomorrow: "Day 2: Become the 'good news' person with casual treat drops." },
-      2: { short: "Decompress", phase: "Phase 1 · Decompress & Feel Safe (Days 1-3)", focus: "Become the 'Good News' Person", weaning: true, goal: "Build positive association without asking for anything yet.", steps: ["Drop a small snack into the dish whenever you pass, expecting nothing.", "Sit beside the cage and talk softly for 5-10 minutes.", "Serve fresh water, seeds, and lukewarm sweet corn (pull in 2-3 hrs).", "Back off calmly at any 'no' sign."], videos: [["Video 2: New Quaker Starting to Settle In (0:54)", "https://www.youtube.com/watch?v=tf9dj80E0_E"], ["Video 3: Helping My New Quaker Settle In (2:58)", "https://www.youtube.com/watch?v=jIMrkg-afgs"]], tomorrow: "Day 3: Spot your Quaker's #1 favorite treat to save for Day 4 clicker training." },
-      3: { short: "Spot treat", phase: "Phase 1 · Decompress & Feel Safe (Days 1-3)", focus: "Spot the #1 Favorite Treat", weaning: true, goal: "Finish settling in and identify the top solid snack your bird picks first.", steps: ["Offer a tiny sampler (sunflower seed, safflower seed, sweet corn kernel) and spot the #1 pick.", "Reserve that winning treat strictly for training starting tomorrow.", "Drop occasional treats when walking past and talk softly (no forcing).", "Refresh water, seeds, and lukewarm sweet corn (pull corn after 2-3 hrs)."], videos: [["Video 3: Helping My New Quaker Settle In (2:58)", "https://www.youtube.com/watch?v=jIMrkg-afgs"], ["Video 4: Treats I Use for Quaker Training (3:45)", "https://www.youtube.com/watch?v=-Fz6RIKghzY"]], tomorrow: "Day 4 (Phase 2 starts!): Charge the clicker with 5-8 quick reps using today's winning treat." },
-      4: { short: "Charge clicker", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "Charge the Clicker", weaning: true, goal: "Pair one crisp click with an immediate tiny treat.", steps: ["Run 1-2 short sessions (3-5 min), about 3-4 hrs after the morning feed.", "Offer a tiny favorite treat and click the exact instant your bird takes it (5-8 reps).", "If the clicker startles your bird, muffle it in your pocket or use a soft tongue click.", "Refresh water, seeds, and lukewarm corn or soft veggies (pull in 2-3 hrs)."], videos: [["Video 5: Clicker Training Intro (4:29)", "https://www.youtube.com/watch?v=e0dpgO2PB4Y"], ["Video 6: Scared of Clicker? (0:50)", "https://www.youtube.com/watch?v=p6KIaLjrYVo"]], tomorrow: "Day 5: Introduce a plain wooden chopstick as a target stick." },
-      5: { short: "First target", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "First Target Stick Touches", weaning: true, goal: "Teach gentle beak touches on the tip of a plain wooden chopstick.", steps: ["Do 2-3 warm-up clicker reps, then hold a wooden chopstick tip 1-2 inches from the beak.", "The instant your Quaker gently touches the tip, CLICK + treat.", "If shy around hands, target through the cage bars first.", "Keep sessions to two upbeat 3-5 min bursts ending on a win."], videos: [["Video 7: Teaching Quaker to Target First Time (3:26)", "https://www.youtube.com/watch?v=kxZtpxBKyNE"]], tomorrow: "Day 6: Target a few inches left and right across the perch." },
-      6: { short: "Target perch", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "Target Across the Perch", weaning: true, goal: "Build voluntary movement along the perch following the target tip.", steps: ["Move the chopstick tip a few inches left or right inside the cage.", "Click + reward every calm step along the perch to touch the tip.", "Keep bites tiny (half seed or soft corn piece) across two 3-5 min bursts.", "Refresh water, seeds, and soft veggies/corn (pull wet food in 2-3 hrs)."], videos: [["Video 8: Target Training Inside Cage (2:34)", "https://www.youtube.com/watch?v=5Wcp2E1GstQ"]], tomorrow: "Day 7: Target toward the open cage doorway (fans OFF)." },
-      7: { short: "Target door", phase: "Phase 2 · Clicker & Target Stick (Days 4-7)", focus: "Target to the Cage Door", weaning: true, goal: "Build comfort moving up to the open doorway and back inside calmly.", steps: ["Confirm ceiling fans are OFF and windows/curtains are secure.", "Target toward the open doorway, clicking + treating each calm step.", "Also target back onto an inside perch so going in always earns a reward.", "Two short 3-5 min sessions; refresh water and daytime bowls."], videos: [["Video 8: Target Training Inside Cage (2:34)", "https://www.youtube.com/watch?v=5Wcp2E1GstQ"], ["Video 9a: First Time Out of Cage (0:54)", "https://www.youtube.com/watch?v=perg38uiBAI"]], tomorrow: "Day 8 (Phase 3 starts!): Voluntary door exits and rewarded returns." },
-      8: { short: "Out & back in", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Voluntary Exits & Rewarded Returns", weaning: true, goal: "Make coming out and returning inside equally rewarding (never chase).", steps: ["Verify ceiling fans OFF before opening the door.", "Target onto the open doorway or outer perch (click + treat), then right back inside for another treat.", "Repeat 3-4 calm in-and-out reps across two 3-5 min bursts.", "Offer water, seeds, crushed pellets, and soft veggies/corn."], videos: [["Video 9a: First Time Out of Cage (0:54)", "https://www.youtube.com/watch?v=perg38uiBAI"], ["Video 9b: Coming Out & Going Back In (0:59)", "https://www.youtube.com/watch?v=ScFNFJGaFLk"]], tomorrow: "Day 9: Guide voluntary step-ups onto your finger or handheld neem perch." },
-      9: { short: "Step-up start", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Start Voluntary Step-Up", weaning: true, goal: "Guide your bird to step onto your hand or handheld perch by choice.", steps: ["Hold your finger (or handheld neem perch) steady in front of its lower chest.", "Place the chopstick tip just behind your hand so it steps across voluntarily. Click + reward.", "Never push into its belly; reward even one foot stepping on.", "Finish with a calm rewarded return to the cage."], videos: [["Video 10: Learning to Step Up On My Hand (4:48)", "https://www.youtube.com/watch?v=kDln_xO56Tg"]], tomorrow: "Day 10: Pair the verbal cue 'Step up' once reliable." },
-      10: { short: "Step-up cue", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Add the 'Step Up' Cue", weaning: true, goal: "Pair 'Step up' with smooth, confident voluntary steps.", steps: ["Once your bird steps on 8/10 times smoothly, say 'Step up' right before offering your hand.", "Gradually fade the chopstick so your cue + hand earns the click and treat.", "Run two upbeat 4-5 min bursts; always reward calm cage returns.", "Keep offering seeds, crushed pellets, and fresh chop daytime."], videos: [["Video 10: Learning to Step Up On My Hand (4:48)", "https://www.youtube.com/watch?v=kDln_xO56Tg"], ["Short: How I Train A Quaker (0:51)", "https://www.youtube.com/watch?v=KFs7pJU65bM"]], tomorrow: "Day 11: Move short sessions onto a tabletop stand away from the cage." },
-      11: { short: "Tabletop stand", phase: "Phase 3 · Door Exits & Step-Up (Days 8-11)", focus: "Tabletop Stand Training", weaning: true, goal: "Build confidence away from the cage to prevent cage territoriality.", steps: ["Verify ceiling fans OFF and curtains drawn.", "Move to a neutral tabletop neem/304-steel playstand away from the cage.", "Run 4-5 calm 'Step up' reps and reward relaxing or chewing wood toys.", "Return inside the cage for a jackpot treat."], videos: [["Video 10: Learning to Step Up On My Hand (4:48)", "https://www.youtube.com/watch?v=kDln_xO56Tg"]], tomorrow: "Day 12 (Phase 4 starts!): Short 4-to-6-inch recall hops to your hand." },
-      12: { short: "Short hops", phase: "Phase 4 · Hops, Touch & Weaning (Days 12-14)", focus: "Short Recall Hops to Your Hand", weaning: true, goal: "Celebrate confident tiny hops from the tabletop stand onto your hand.", steps: ["Confirm fans OFF, toilet lids closed, curtains drawn over glass.", "Hold your hand 4-6 inches from the stand and target a tiny hop or flutter.", "Click + give an extra-good treat on every landing.", "Serve pellets, chopped veggies, and water first; note solid intake."], videos: [["Video 11: Learning to Fly to Me (2:14)", "https://www.youtube.com/watch?v=iUWa0g5hfa0"], ["Video 12: Keeping Quaker From Flying Everywhere (0:59)", "https://www.youtube.com/watch?v=4KEHztOAOoA"]], tomorrow: "Day 13: Add 1-second gentle touch desensitization for future vet comfort." },
-      13: { short: "Gentle touch", phase: "Phase 4 · Hops, Touch & Weaning (Days 12-14)", focus: "Comfort with Gentle Touch", weaning: true, goal: "Build stress-free comfort with 1-second calm toe or back touches.", steps: ["While calm on your hand, touch one toe (or loosely cup around its back) for 1 second, release, and reward.", "Mix in 3-4 fun short recall hops from the stand.", "Back off immediately at any lean-away; never hold or restrain.", "Log morning weight and daytime solid eating progress."], videos: [["Video 13a: Building Deep Trust (2:38)", "https://www.youtube.com/watch?v=x3bzmM68aN8"]], tomorrow: "Day 14: Review two-week weight & weaning trends before Week 3." },
-      14: { short: "Weaning check", phase: "Phase 4 · Hops, Touch & Weaning (Days 12-14)", focus: "Day 14 Weaning & Progress Review", weaning: true, goal: "Check solid food growth, morning weight stability, and natural weaning.", steps: ["Review logs: is solid eating growing, weight steady, and formula interest tapering?", "Only drop a feed after 3 straight days of minimal intake with steady weight.", "Run two fun 5-min sessions mixing step-ups, short hops, and 1-sec touches.", "Serve pellets, veggies/sprouts, and fresh water (pull wet chop in 2-3 hrs)."], videos: [["Video 13b: Daily Training Routine (3:40)", "https://www.youtube.com/watch?v=Oc8SUlKtA24"], ["Short: Daily Training Routine (0:52)", "https://www.youtube.com/watch?v=CF3BMoU6-fQ"]], tomorrow: "Day 15 (Week 3 begins!): Pellet transition, stand stationing, and solo foraging." }
-    };
-
+    const START_DATE_STR = "2026-12-29";
+    // Offline snapshot of the 42 lessons. Only public video links and generic instructions.
+    const program = {
+  "days": [
+    {
+      "focus": "Click when his beak touches the target",
+      "steps": [
+        "On the cage top, hold the blunt stick still within reach.",
+        "Beak taps? Click once. Keep your treat hand still until the click.",
+        "Immediately give a tiny sunflower piece right there. Up to 5 taps."
+      ],
+      "videos": [
+        [
+          "Flock-Talk · 6:53–7:10",
+          "https://youtu.be/qfJZSwwZLls?t=413"
+        ]
+      ]
+    },
+    {
+      "focus": "Wait for him to be ready",
+      "steps": [
+        "Wait until he finishes chewing and looks back.",
+        "Offer the stick. Click a gentle tap.",
+        "Reward him. Still chewing? Keep the stick down."
+      ],
+      "videos": [
+        [
+          "Quaker · 1:50–2:09",
+          "https://youtu.be/kxZtpxBKyNE?t=110"
+        ]
+      ]
+    },
+    {
+      "focus": "Gentle taps without chewing the stick",
+      "steps": [
+        "Offer only the tip of the stick.",
+        "Click a light touch. Give the treat.",
+        "If he grabs it, let him release. Never tug."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 0:08–0:26",
+          "https://youtu.be/3NiKiY99MWw?t=8"
+        ]
+      ]
+    },
+    {
+      "focus": "Touch just to one side",
+      "steps": [
+        "Hold the tip a little to his left.",
+        "Keep it still. Click and reward the tap.",
+        "Too far? Offer it closer next time."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 2:05–2:44",
+          "https://youtu.be/kRKjq-S7eeM?t=125"
+        ]
+      ]
+    },
+    {
+      "focus": "Take one step to the target",
+      "steps": [
+        "Show the tip one small step away on the cage top.",
+        "Let him walk to it. Click the tap.",
+        "Reward where he lands. Never pull the tip away as he reaches."
+      ],
+      "videos": [
+        [
+          "Flying Fids · 2:10–2:34",
+          "https://youtu.be/n57wOJ-POnQ?t=130"
+        ]
+      ]
+    },
+    {
+      "focus": "Check your click timing",
+      "steps": [
+        "Hold the target still. Keep your treat hand low.",
+        "Click the first tap. Then move your hand and reward.",
+        "Clicked by mistake? Give the treat anyway."
+      ],
+      "videos": [
+        [
+          "Flock-Talk · 6:13–6:36",
+          "https://youtu.be/qfJZSwwZLls?t=373"
+        ]
+      ]
+    },
+    {
+      "focus": "Step up by choice",
+      "steps": [
+        "Offer a steady finger near his feet. Say “Step up” once.",
+        "Click and reward both feet on your finger.",
+        "Unsure? Reward one foot. Never press his chest."
+      ],
+      "videos": [
+        [
+          "Quaker · 2:08–2:44",
+          "https://youtu.be/kDln_xO56Tg?t=128"
+        ]
+      ]
+    },
+    {
+      "focus": "Stay balanced on your hand",
+      "steps": [
+        "Invite him onto your hand beside his perch.",
+        "Keep still. Click and reward as he settles.",
+        "Let him step straight back if he wants."
+      ],
+      "videos": [
+        [
+          "Quaker · 2:44–3:04",
+          "https://youtu.be/kDln_xO56Tg?t=164"
+        ]
+      ]
+    },
+    {
+      "focus": "Step down onto the cage top",
+      "steps": [
+        "Hold your hand just below the safe cage top.",
+        "Say “Down” once. Let him step off.",
+        "Click both feet down. Feed him there. Never tip your hand."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 2:10–2:38",
+          "https://youtu.be/DbN9jh4FymQ?t=130"
+        ]
+      ]
+    },
+    {
+      "focus": "Step up without the stick",
+      "steps": [
+        "Hide the stick. Offer your finger near his feet.",
+        "Say “Step up” once. Wait.",
+        "Click both feet on and reward. If he declines, lower your hand."
+      ],
+      "videos": [
+        [
+          "Quaker · 1:02–1:21",
+          "https://youtu.be/Ku-6337XReE?t=62"
+        ]
+      ]
+    },
+    {
+      "focus": "Step down and stay for the treat",
+      "steps": [
+        "Offer “Down” beside his usual spot.",
+        "Click as both feet land. Bring the treat to him.",
+        "If he jumps after the click, still give the treat."
+      ],
+      "videos": [
+        [
+          "Jasper · 4:54–5:17",
+          "https://youtu.be/aL-fBqBhd_M?t=294"
+        ]
+      ]
+    },
+    {
+      "focus": "Choose one place to stand",
+      "steps": [
+        "Pick one safe cage-top spot away from hinges.",
+        "Use the stick to guide him one step there.",
+        "Click both feet arriving. Feed him on that spot."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 6:09–6:40",
+          "https://youtu.be/oGfm2IjXqYY?t=369"
+        ]
+      ]
+    },
+    {
+      "focus": "Point to his spot",
+      "steps": [
+        "Point to his usual spot.",
+        "Wait a moment. Show the stick only if needed.",
+        "Click both feet arriving. Reward him there."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 1:23–1:54",
+          "https://youtu.be/T67uDbDFDrA?t=83"
+        ]
+      ]
+    },
+    {
+      "focus": "Pause after the treat",
+      "steps": [
+        "Wait for him to swallow his treat on his spot.",
+        "Keep your arm down. Click even half a second of still feet.",
+        "Give the next piece right there. Jumped early? Try a shorter pause."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 1:10–1:30",
+          "https://youtu.be/gP3oKQPFJ04?t=70"
+        ]
+      ]
+    },
+    {
+      "focus": "Stay for one second",
+      "steps": [
+        "Start close, with your hands down.",
+        "If a short pause is easy, silently count one.",
+        "Click while he stays. Feed there. Too long? Try half a second."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 23:04–23:20",
+          "https://youtu.be/oGfm2IjXqYY?t=1384"
+        ]
+      ]
+    },
+    {
+      "focus": "Stay while you shift your weight",
+      "steps": [
+        "Keep both feet planted and your arms down.",
+        "Shift your weight slightly to one side.",
+        "Still on his spot? Click and feed there. If he follows, move less."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 0:36–0:59",
+          "https://youtu.be/yjRbMDER9lo?t=36"
+        ]
+      ]
+    },
+    {
+      "focus": "Stay while you move half a step",
+      "steps": [
+        "Start close. Keep your arm down.",
+        "Take half a step back.",
+        "Click if he stays. Step back in to feed him. Too hard? Just shift your weight."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 7:27–7:36",
+          "https://youtu.be/T67uDbDFDrA?t=447"
+        ]
+      ]
+    },
+    {
+      "focus": "Tell waiting apart from coming",
+      "steps": [
+        "Leave your landing arm down. Don’t call him.",
+        "Click a brief pause on his spot.",
+        "Bring the treat to him. If he jumps, let him land safely."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 0:36–0:59",
+          "https://youtu.be/yjRbMDER9lo?t=36"
+        ]
+      ]
+    },
+    {
+      "focus": "Come only after the cue",
+      "steps": [
+        "Stand close. Wait for calm feet.",
+        "Say “Come” once, then offer your arm.",
+        "Click and reward the landing. Already jumping? Let him land without calling."
+      ],
+      "videos": [
+        [
+          "Jasper · 2:41–2:52",
+          "https://youtu.be/aL-fBqBhd_M?t=161"
+        ]
+      ]
+    },
+    {
+      "focus": "Take a tiny hop when called",
+      "steps": [
+        "Start just a tiny hop away.",
+        "Say “Come” once. Offer a steady arm.",
+        "Click and reward the landing. Hesitant? Try a walking step next time."
+      ],
+      "videos": [
+        [
+          "TheParrotTeacher · 2:10–2:35",
+          "https://youtu.be/gEMoCPxzEbs?t=130"
+        ]
+      ]
+    },
+    {
+      "focus": "Wait for the cue from the same distance",
+      "steps": [
+        "Use the same easy distance. Arm down.",
+        "While he’s still, say “Come” once and offer your arm.",
+        "Click and reward the landing. Early jump? Practise an easier pause next time."
+      ],
+      "videos": [
+        [
+          "Jasper the Quaker · 3:36–3:57",
+          "https://youtu.be/aL-fBqBhd_M?t=216"
+        ]
+      ]
+    },
+    {
+      "focus": "Recall from a little farther away",
+      "steps": [
+        "Only if short hops are easy, step a little farther away.",
+        "Check the path is clear. Say “Come” once and offer your arm.",
+        "Click and reward the landing. No response? Start closer next time."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 4:12–4:56",
+          "https://youtu.be/Ehv5f39rH-k?t=252"
+        ]
+      ]
+    },
+    {
+      "focus": "Recall from a slight angle",
+      "steps": [
+        "Stand close, slightly to one side. Keep his path clear.",
+        "Say “Come” once and offer your arm.",
+        "Click and reward a safe landing. Too hard? Face him straight on."
+      ],
+      "videos": [
+        [
+          "Quaker · 0:01–0:26",
+          "https://youtu.be/iUWa0g5hfa0?t=1"
+        ]
+      ]
+    },
+    {
+      "focus": "Check the recall cue during play",
+      "steps": [
+        "Wait for a break in play and eye contact.",
+        "Say “Come” once, then offer your arm.",
+        "Click and reward the landing. Let play continue."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 2:41–2:52",
+          "https://youtu.be/aL-fBqBhd_M?t=161"
+        ]
+      ]
+    },
+    {
+      "focus": "Find a spot inside the cage",
+      "steps": [
+        "While he’s inside, choose a familiar perch away from the door.",
+        "Show the target beside that perch.",
+        "Click the tap and reward him there. Give him space."
+      ],
+      "videos": [
+        [
+          "Quaker · 0:35–0:57",
+          "https://youtu.be/5Wcp2E1GstQ?t=35"
+        ]
+      ]
+    },
+    {
+      "focus": "Take a willing step inside",
+      "steps": [
+        "Secure the cage door open during play.",
+        "Show the target one easy step toward the entrance.",
+        "Click and reward that step. Let him turn back."
+      ],
+      "videos": [
+        [
+          "Quaker · 0:11–0:44",
+          "https://youtu.be/atv4WwrAh2A?t=11"
+        ]
+      ]
+    },
+    {
+      "focus": "Return to the inside perch",
+      "steps": [
+        "Secure the door open. Guide him to the inside perch with the stick.",
+        "Click both feet on the perch. Feed him there.",
+        "Let him come back out. A step toward the perch counts too."
+      ],
+      "videos": [
+        [
+          "Conure · 0:24–0:44",
+          "https://youtu.be/rngms9s_Czs?t=24"
+        ]
+      ]
+    },
+    {
+      "focus": "Return on the word “Home”",
+      "steps": [
+        "Secure the door open. Only add the word if he already enters easily.",
+        "Say “Home” once, then show the stick by the inside perch.",
+        "Click both feet there. Reward him and let him come out again."
+      ],
+      "videos": [
+        [
+          "Barbara Heidenreich · 0:18–0:40",
+          "https://youtu.be/PvQTrUVEp4U?t=18"
+        ]
+      ]
+    },
+    {
+      "focus": "Turn through a small arc",
+      "steps": [
+        "Use a wide, steady spot. Keep the stick at beak height.",
+        "Move it slowly through a small curve.",
+        "Click and reward a gentle turn toward it. Never turn him by hand."
+      ],
+      "videos": [
+        [
+          "Howcast · 0:34–0:54",
+          "https://youtu.be/OHCopUsBtDw?t=34"
+        ]
+      ]
+    },
+    {
+      "focus": "Build a smooth turn",
+      "steps": [
+        "Guide a half turn with the stick.",
+        "Click and reward at the end of the half turn.",
+        "Easy? Try a slightly bigger circle next time. Never rush."
+      ],
+      "videos": [
+        [
+          "Howcast · 0:54–1:24",
+          "https://youtu.be/OHCopUsBtDw?t=54"
+        ]
+      ]
+    },
+    {
+      "focus": "Pair your finger with the target",
+      "steps": [
+        "Only try this if a full turn is easy.",
+        "Point your finger along the stick. Make the usual circle.",
+        "Click and reward the finished turn. Confused? Use the stick alone."
+      ],
+      "videos": [
+        [
+          "Howcast · 1:39–1:54",
+          "https://youtu.be/OHCopUsBtDw?t=99"
+        ]
+      ]
+    },
+    {
+      "focus": "Show less of the target stick",
+      "steps": [
+        "Show a little less stick beside your finger.",
+        "Make the same slow circle.",
+        "Click and reward the turn. If he stops, show more stick next time."
+      ],
+      "videos": [
+        [
+          "Howcast · 2:09–2:32",
+          "https://youtu.be/OHCopUsBtDw?t=129"
+        ]
+      ]
+    },
+    {
+      "focus": "Turn with a hand signal",
+      "steps": [
+        "Hide the stick. Make the usual circle with your finger.",
+        "Let him follow. Show the tip again if needed.",
+        "Click and reward one steady turn. Finish there."
+      ],
+      "videos": [
+        [
+          "Howcast · 2:22–2:36",
+          "https://youtu.be/OHCopUsBtDw?t=142"
+        ]
+      ]
+    },
+    {
+      "focus": "Approach the gram scale",
+      "steps": [
+        "Set a low gram scale on a flat, steady table.",
+        "Offer an easy target touch near it.",
+        "Click and reward the tap. No need to step on yet."
+      ],
+      "videos": [
+        [
+          "Pamela Clark · 36:16–36:42",
+          "https://youtu.be/3xf00uvt9AU?t=2176"
+        ]
+      ]
+    },
+    {
+      "focus": "Step onto the scale by choice",
+      "steps": [
+        "Check the scale reads zero.",
+        "Hold the target just over the near edge.",
+        "Click and reward one foot on. Let him step off freely."
+      ],
+      "videos": [
+        [
+          "Pamela Clark · 36:33–36:54",
+          "https://youtu.be/3xf00uvt9AU?t=2193"
+        ]
+      ]
+    },
+    {
+      "focus": "Settle for a scale reading",
+      "steps": [
+        "Invite him onto the zeroed scale. Keep his tail clear.",
+        "Hands off the scale. Read the number when it settles.",
+        "Click and reward. Let him leave. Skip a shaky reading."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 2:23–2:40",
+          "https://youtu.be/S175L-Gnq10?t=143"
+        ]
+      ]
+    },
+    {
+      "focus": "Get comfortable seeing the carrier",
+      "steps": [
+        "Set the carrier on a table far enough away for him to relax. Secure it open.",
+        "Let him look from his usual spot.",
+        "Click and reward a calm glance. No need to go closer."
+      ],
+      "videos": [
+        [
+          "Avian & Exotic Animal Clinic · 0:43–1:01",
+          "https://youtu.be/JWDKFHI8s6c?t=43"
+        ]
+      ]
+    },
+    {
+      "focus": "Choose a step toward the carrier",
+      "steps": [
+        "Secure the carrier open. Start at a comfortable distance.",
+        "Offer the target one small step closer.",
+        "Click and reward the approach. Let him move away."
+      ],
+      "videos": [
+        [
+          "Pamela Clark · 37:48–38:11",
+          "https://youtu.be/3xf00uvt9AU?t=2268"
+        ]
+      ]
+    },
+    {
+      "focus": "Explore the open carrier entrance",
+      "steps": [
+        "Secure the carrier open. Stand to one side.",
+        "Offer the target just outside the entrance.",
+        "Click and reward a tap. Let him walk away. No need to enter."
+      ],
+      "videos": [
+        [
+          "BirdTricks · 5:14–5:40",
+          "https://youtu.be/3H_S47ODTo0?t=314"
+        ]
+      ]
+    },
+    {
+      "focus": "Choose one step into the carrier",
+      "steps": [
+        "Secure the carrier open. Start only if he’s happy at the entrance.",
+        "Hold the target just inside.",
+        "Click and reward one foot in. Let him back out."
+      ],
+      "videos": [
+        [
+          "Pamela Clark · 38:11–38:34",
+          "https://youtu.be/3xf00uvt9AU?t=2291"
+        ]
+      ]
+    },
+    {
+      "focus": "Walk into the carrier and back out",
+      "steps": [
+        "Secure the carrier open. Leave his exit clear.",
+        "If one foot in is easy, offer the target a little farther inside.",
+        "Click both feet in. Reward him there. Let him walk out freely."
+      ],
+      "videos": [
+        [
+          "Avian & Exotic Animal Clinic · 1:01–1:14",
+          "https://youtu.be/JWDKFHI8s6c?t=61"
+        ]
+      ]
+    },
+    {
+      "focus": "Review waiting before a recall",
+      "steps": [
+        "Start close with your arm down. Wait for calm feet.",
+        "Say “Come” once, then offer your arm.",
+        "Click and reward the landing. Jumped early? Let him land safely and revisit Day 14."
+      ],
+      "videos": [
+        [
+          "Jasper · 3:36–3:57",
+          "https://youtu.be/aL-fBqBhd_M?t=216"
+        ]
+      ]
+    }
+  ],
+  "weekly": [
+    {
+      "focus": "Choose to approach the carrier",
+      "steps": [
+        "Set the carrier on a stable surface and secure the door open. Leave his exit clear.",
+        "Offer one target touch at his last comfortable distance. Let him choose whether to move nearer.",
+        "Click a willing touch and reward on the spot. Let him walk away. Keep the door open.",
+        "Even a calm glance is enough. Give him more space if he hesitates."
+      ],
+      "videos": [
+        [
+          "Pamela Clark · Tiny steps closer · 37:48–38:11",
+          "https://youtu.be/3xf00uvt9AU?t=2268"
+        ]
+      ]
+    },
+    {
+      "focus": "Touch the target gently",
+      "steps": [
+        "Offer the blunt tip within reach at his usual spot. Keep your arm low.",
+        "Let him reach for it. Click the light tap and reward him right there.",
+        "Wait for him to finish eating and look back before another try.",
+        "If he grips the stick, let go of tension. Offer less of the tip next time."
+      ],
+      "videos": [
+        [
+          "Quaker · Click at beak contact · 0:27–0:50",
+          "https://youtu.be/Oc8SUlKtA24?t=27"
+        ]
+      ]
+    },
+    {
+      "focus": "Step up willingly",
+      "steps": [
+        "Offer a familiar steady hand or perch just in front of his feet.",
+        "Say “Step up” once and wait. No pressure on his chest.",
+        "Click both feet on and reward immediately. Offer his perch again.",
+        "A willing lean or one foot is enough if he is unsure."
+      ],
+      "videos": [
+        [
+          "Quaker · One foot, then two · 2:08–2:44",
+          "https://youtu.be/kDln_xO56Tg?t=128"
+        ]
+      ]
+    },
+    {
+      "focus": "Step down and pause",
+      "steps": [
+        "Hold him beside his safe cage-top spot on a steady hand just below it.",
+        "Say “Down” once. Click both feet arriving and feed him there.",
+        "After he swallows, click a brief relaxed pause and reward at the same spot.",
+        "If he jumps, let him land and make the next pause shorter."
+      ],
+      "videos": [
+        [
+          "BirdTricks · Make stepping off easy · 2:10–2:38",
+          "https://youtu.be/DbN9jh4FymQ?t=130"
+        ]
+      ]
+    },
+    {
+      "focus": "Wait for an indoor recall cue",
+      "steps": [
+        "Use a short, clear route. Keep your arm down while he settles.",
+        "Before he jumps, give his usual “Come” cue once and offer a steady arm.",
+        "Click on a safe landing and reward him. Let play continue.",
+        "If he comes early, let him land and practise an easier pause next time. Never throw him."
+      ],
+      "videos": [
+        [
+          "Jasper · When to call · 2:41–2:52",
+          "https://youtu.be/aL-fBqBhd_M?t=161"
+        ]
+      ]
+    },
+    {
+      "focus": "Return to the cage during play",
+      "steps": [
+        "Secure the door open. Start near the entrance and leave the route out clear.",
+        "If he knows “Home”, say it once. Use a familiar target to help if needed.",
+        "Click both feet on the inside perch. Reward him there and offer a return to supervised play.",
+        "Reward a willing step closer if entry is difficult. Keep the door open during this practice."
+      ],
+      "videos": [
+        [
+          "Conure · Reward entry and offer an exit · 0:24–0:44",
+          "https://youtu.be/rngms9s_Czs?t=24"
+        ]
+      ]
+    },
+    {
+      "focus": "Turn with the least help he needs",
+      "steps": [
+        "Choose a wide, safe spot. Start with his easiest turn signal.",
+        "Trace a slow arc with your finger or the familiar stick. Keep the same direction.",
+        "Click the end of the chosen turn and feed in place.",
+        "Shorten the arc or show more stick if needed. One smooth turn is enough."
+      ],
+      "videos": [
+        [
+          "Howcast · Show less stick · 2:09–2:32",
+          "https://youtu.be/OHCopUsBtDw?t=129"
+        ]
+      ]
+    }
+  ],
+  "care": [
+    "Check the air he breathes",
+    "Check his cage layout",
+    "Learn his healthy baseline",
+    "Set out a safe travel carrier",
+    "Offer a shallow bath",
+    "Clean and check perches",
+    "Offer fruit without pressure",
+    "Try an open search game",
+    "Agree on family rules",
+    "Check feet, beak and feathers",
+    "Rehearse a safe doorway",
+    "Read a request for space",
+    "Clean and inspect his toys",
+    "Keep unsafe foods off his plate",
+    "Practise independent play",
+    "Learn where touch is welcome",
+    "Prepare a backup caregiver"
+  ],
+  "routine": [
+    "Wash the cage and inspect toys",
+    "Choose one vegetable for the week",
+    "Offer a bath or a foraging game",
+    "Share quiet play with family",
+    "Review weight and wellbeing",
+    "Check the room and carrier",
+    "Offer a bath and quiet company"
+  ]
+};
+    function weekday(day){ return (day+1)%7; }
+    function lesson(day){ return program.days[day-1] || program.weekly[weekday(day)]; }
     function getDayPlan(day) {
-      if (DAY_PLANS[day]) return DAY_PLANS[day];
-      if (day <= 21) {
-        return {
-          short: "Week 3 · Pellets",
-          phase: "Week 3 · Finishing Weaning & Stand Confidence (Days 15-21)",
-          focus: "Pellet Transition, Stand Play & Foraging",
-          weaning: day <= 16,
-          goal: "Transition smoothly to pellets & veggies while building solo stand confidence.",
-          steps: [
-            "Mix natural medium pellets (ZuPreem Natural Medium or HARI Tropican) with seeds/warm veggies (never pull seeds overnight until pellets are eaten).",
-            "Reward calm stationing on the tabletop neem playstand with sola wood balls and shredding toys.",
-            "Wrap a favorite seed loosely in plain unbleached paper for solo foraging.",
-            "Run two 5-min recall sessions away from the cage; drop a hand-feed only after 3 minimal days with steady weight."
-          ],
-          videos: [
-            ["Video 13b: Daily Training Routine (3:40)", "https://www.youtube.com/watch?v=Oc8SUlKtA24"],
-            ["Video 11: Learning to Fly to Me (2:14)", "https://www.youtube.com/watch?v=iUWa0g5hfa0"]
-          ],
-          tomorrow: day === 21 ? "Day 22 (Week 4 begins!): Longer 2-4 ft indoor recall, household socialization, and lukewarm baths." : `Day ${day + 1}: Keep building pellet acceptance, stand play, and steady morning weight.`
-        };
-      }
-      if (day <= 30) {
-        return {
-          short: "Week 4 · Recall",
-          phase: "Week 4 · Recall, Socialization & Quaker-Proofing (Days 22-30)",
-          focus: "Indoor Recall, Family Friendliness & Cage Manners",
-          weaning: false,
-          goal: "Grow 2-4 ft indoor recall, broaden family bonding, and prevent cage territoriality.",
-          steps: [
-            "Serve adult balance: 60-70% natural medium pellets, 20-30% fresh veggie chop/sprouts (pull in 3 hrs), ~10% rewards.",
-            "Practice 2-to-4-foot recall flights across a bird-proofed room (fans OFF, curtains drawn).",
-            "Let other family members run 2-minute target & treat sessions.",
-            "Invite out onto open door rather than reaching inside; rotate toys weekly; offer a shallow lukewarm bath dish or gentle upward mist."
-          ],
-          videos: [
-            ["Video 12: Keeping Quaker From Flying Everywhere (0:59)", "https://www.youtube.com/watch?v=4KEHztOAOoA"],
-            ["Video 13a: Building Deep Trust (2:38)", "https://www.youtube.com/watch?v=x3bzmM68aN8"]
-          ],
-          tomorrow: day === 30 ? "Day 31+: 30-day roadmap complete! Continue the ongoing daily adult rhythm." : `Day ${day + 1}: Keep up indoor recall, family treats, and fresh veggie chop.`
-        };
-      }
-      return {
-        short: "Adult Rhythm",
-        phase: "Ongoing Adult Rhythm (Day 31+)",
-        focus: "Balanced Diet, Recall & Enrichment",
-        weaning: false,
-        goal: "Maintain balanced daily nutrition, playful recall flights, and fresh chewing toys.",
-        steps: [
-          "Serve 60-70% pellets, 20-30% fresh veggie chop/sprouts (pull in 3 hrs), and fresh water.",
-          "Run two 5-minute recall, step-up, or foraging play sessions (fans OFF).",
-          "Rotate neem/sola chew toys and monitor clean droppings and bright energy."
-        ],
-        videos: [["Video 13b: Daily Training Routine (3:40)", "https://www.youtube.com/watch?v=Oc8SUlKtA24"]],
-        tomorrow: "Continue balanced meals, fresh water, and short joyful recall sessions."
-      };
+      const p=lesson(day);
+      return {...p, short:p.focus, phase:day<=42?"Training · 5:30 pm IST":"Weekly review · 5:30 pm IST",
+        goal:"Fans and timers off. Close doors and windows, cover glass and keep pets out. One voluntary session of 1–2 minutes. One win is enough.",
+        steps:[...p.steps,"Every click earns a tiny plain, unsalted sunflower kernel piece immediately. Stop if he flinches, leans away or leaves. Repeat an easier step next time."],
+        tomorrow:lesson(day+1).focus+" · Repeat an easier step if needed."};
     }
 
     const FOODS = [
@@ -993,17 +1552,17 @@
       { name: "Apple / Pear / Plum Seeds & Fruit Pits", type: "toxic", note: "Contain cyanide compounds. Always remove all seeds and pits." },
       { name: "Dairy (Milk, Curd, Paneer, Butter)", type: "toxic", note: "Parrots are lactose intolerant; causes digestive upset." },
       { name: "Salt, Sugar, Oil, Masala, Fried Snacks", type: "toxic", note: "Hard on tiny kidneys and liver; keep human cooked food away." },
-      { name: "Plain Thawed Sweet Corn", type: "safe", note: "Soak frozen corn in boiling water 3-4 min, cool lukewarm, squish 4-5 kernels. Pull in 2-3 hrs." },
-      { name: "Natural Medium Pellets (ZuPreem / HARI Tropican)", type: "safe", note: "Long-term 60-70% base diet once weaned." },
+      { name: "Plain sweet corn", type: "safe", note: "Optional. Cook fully, cool and serve plain in a separate dish. Clear by 9 am or sooner in heat." },
+      { name: "Complete pellets", type: "safe", note: "Keep his familiar dry pellets available. Aim for about three quarters of intake." },
       { name: "Capsicum (Bell Pepper)", type: "safe", note: "Vitamin-rich daily chop staple; seeds inside bell pepper are safe." },
-      { name: "Carrot", type: "safe", note: "Finely grated or steamed slightly for babies; raw crunchy sticks for adults." },
+      { name: "Carrot", type: "safe", note: "Grate a few shreds or steam plain, mash and cool." },
       { name: "Broccoli", type: "safe", note: "Raw or lightly steamed florets; rinse thoroughly." },
-      { name: "Green Peas & Green Beans", type: "safe", note: "Thawed/lightly blanched, unsalted. Great for weaning practice." },
+      { name: "Green peas and green beans", type: "safe", note: "Cook thoroughly, cool and offer a tiny plain piece." },
       { name: "Cucumber", type: "safe", note: "Hydrating crisp slice or finely diced." },
-      { name: "Sprouted Moong / Kala Chana", type: "safe", note: "Rinse super clean; serve fresh and remove within 2-3 hrs." },
-      { name: "Plain Boiled Sweet Potato", type: "safe", note: "No salt or butter; warm mash is great for transitioning babies." },
+      { name: "Cooked moong or kala chana", type: "safe", note: "No raw sprouts or merely soaked beans. Only offer fully cooked, soft, cooled and unseasoned legumes in small quantities." },
+      { name: "Plain Boiled Sweet Potato", type: "safe", note: "No salt or butter; cool fully before offering." },
       { name: "Coriander (Dhania) & Mint", type: "safe", note: "Wash thoroughly; great aromatic foraging greens." },
-      { name: "Sunflower Seeds", type: "treat", note: "High fat; reserve as high-value training rewards (~10% tier)." },
+      { name: "Sunflower Seeds", type: "treat", note: "High fat; reserve as high-value training rewards." },
       { name: "Safflower Seeds", type: "treat", note: "Great Quaker training treat; offer tiny portions." },
       { name: "Guava (Seedless / Soft Flesh)", type: "treat", note: "Small cubes as a healthy fruit treat." },
       { name: "Papaya", type: "treat", note: "Ripe plain cubes (remove black seeds)." },
@@ -1014,24 +1573,21 @@
       { name: "Tomato Leaves / Stems", type: "toxic", note: "Nightshade greens are toxic; avoid altogether." },
       { name: "Mushrooms", type: "toxic", note: "Can cause digestive and liver issues in parrots." }
     ];
-
     const GEAR_ITEMS = [
       ["bar_spacing", "Bar spacing strictly 12 to 16 mm (1/2 to 5/8 in) max"],
       ["cage_finish", "Baked non-toxic powder coat or 304 stainless steel (no regular paint)"],
       ["latches", "Quaker-proof escape latches on main door and feeder doors"],
-      ["thermometer", "Digital food thermometer (38-41 C check) + 1 g kitchen gram scale"],
+      ["scale", "Gram scale with stable perch for voluntary weighing"],
       ["perches", "Natural neem perches in varied diameters (1/2 to 1 in)"],
       ["playstand", "Tabletop playstand (neem wood / 304 stainless screws only, no brass/zinc)"],
       ["toys", "Shredding & chew toys (sola wood balls, neem bark; cheap bells removed)"],
       ["bowls", "Stainless steel coop cup bowls (easier to sanitize than plastic)"]
     ];
-
     function getIstNow() {
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       return new Date(utcMs + 5.5 * 3600000);
     }
-
     function computeTodayDayNum() {
       const ist = getIstNow();
       const y = ist.getFullYear(), m = ist.getMonth(), d = ist.getDate();
@@ -1040,13 +1596,11 @@
       const startMid = Date.UTC(sy, sm - 1, sd);
       return Math.max(1, Math.floor((todayMid - startMid) / 86400000) + 1);
     }
-
     function formatDateForDay(dayNum) {
       const [sy, sm, sd] = START_DATE_STR.split("-").map(Number);
       const dt = new Date(Date.UTC(sy, sm - 1, sd + (dayNum - 1)));
       return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
     }
-
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1054,62 +1608,54 @@
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
-
-    const TODAY_DAY = computeTodayDayNum();
+    let TODAY_DAY = computeTodayDayNum();
     let selectedDay = TODAY_DAY;
-
-    function storageKey(day) { return `quaker_hub_day_${day}`; }
-    function loadDayState(day) {
-      try { return JSON.parse(localStorage.getItem(storageKey(day)) || "{}"); } catch { return {}; }
+    function storageKey(day) { return "quaker42_"+START_DATE_STR+"_"+day; }
+    function loadDayState(day,legacy=false) {
+      try { return JSON.parse(localStorage.getItem(legacy?"quaker_hub_day_"+day:storageKey(day)) || "{}"); } catch { return {}; }
     }
     function saveDayState(day, data) {
-      try { localStorage.setItem(storageKey(day), JSON.stringify(data)); } catch {}
+      try { localStorage.setItem(storageKey(day), JSON.stringify(data)); } catch {showToast("Could not save. Check browser storage.");}
     }
-
     function renderTopClock() {
+      const nowDay=computeTodayDayNum();
+      if(TODAY_DAY!==nowDay){const follow=selectedDay===TODAY_DAY; TODAY_DAY=nowDay; if(follow)renderDay(nowDay);}
       const ist = getIstNow();
       const timeStr = ist.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
       document.getElementById("topMeta").textContent = `DAY ${String(TODAY_DAY).padStart(2, "0")} · ${timeStr} IST`;
     }
-
     function renderDay(day) {
-      selectedDay = Math.max(1, Math.min(60, day));
+      selectedDay = Math.max(1, day);
       const plan = getDayPlan(selectedDay);
       const state = loadDayState(selectedDay);
-      const pct = Math.min(100, Math.round((selectedDay / 30) * 100));
+      const pct = Math.min(100, Math.round((selectedDay / 42) * 100));
       const dateStr = formatDateForDay(selectedDay);
-
       document.getElementById("dayBadge").textContent = `DAY ${String(selectedDay).padStart(2, "0")}`;
       document.getElementById("heroFocus").textContent = plan.focus;
       document.getElementById("heroPhase").textContent = `${dateStr} · ${plan.phase}`;
       document.getElementById("progFill").style.width = `${pct}%`;
-      document.getElementById("progLeft").textContent = selectedDay <= 30 ? `DAY ${selectedDay} OF 30 · ${pct}%` : `DAY ${selectedDay} · ADULT CARE`;
+      document.getElementById("progLeft").textContent = selectedDay <= 42 ? `DAY ${selectedDay} OF 42 · ${pct}%` : `DAY ${selectedDay} · WEEKLY REVIEW`;
       document.getElementById("progRight").textContent = selectedDay === TODAY_DAY ? "TODAY (IST)" : (selectedDay < TODAY_DAY ? "PAST DAY" : "UPCOMING");
-
-      const stats = plan.weaning
-        ? [["DAY", selectedDay <= 30 ? `${String(selectedDay).padStart(2, "0")}/30` : `${selectedDay}`], ["TEMP", "39°C"], ["PORTION", "8-12 ml"], ["CUTOFFS", "9A / 11P"]]
-        : [["DAY", selectedDay <= 30 ? `${String(selectedDay).padStart(2, "0")}/30` : `${selectedDay}`], ["PELLETS", "60-70%"], ["VEGGIES", "20-30%"], ["REWARDS", "~10%"]];
+      const stats = [["BREAKFAST","8 am"],["CLEAR FOOD","9 am"],["TRAINING","5:30 pm"],["BEDTIME","8 pm"]];
       document.getElementById("telemetryBar").innerHTML = stats.map(([k, v]) =>
         `<div class="stat"><div class="stat-k">${k}</div><div class="stat-v">${v}</div></div>`
       ).join("");
-
       document.getElementById("middayGoal").textContent = plan.goal;
       document.getElementById("middaySteps").innerHTML = plan.steps.map(s => `<li>${s}</li>`).join("");
-
-      const checks = plan.weaning ? [
-        ["crop_am", "AM Crop Flat & Empty", "Feel crop pouch before feeding; if still full, skip & call vet"],
-        ["am_feed", "Morning Hand-Feed (< 9:00 AM)", "NutriBird 1:3 at 39°C (38-41°C), 8-12 ml by crop feel"],
-        ["bowls", "Fresh Water, Seeds & Soft Food", "Set warm thawed sweet corn/veggies; pull wet food after 2-3 hrs"],
-        ["midday", `Midday Focus: ${plan.focus}`, plan.goal],
-        ["pm_feed", "Night Hand-Feed (< 11:00 PM)", "Fresh mix at 39°C, 8-12 ml, wipe beak & hot-wash syringe"],
-        ["sleep", "Quiet Dark Sleep (10-12 hrs)", "Clear wet food, ceiling fans OFF, dim lights"]
-      ] : [
-        ["am_bowls", "Morning Water, Pellets & Chop", "Uncover calmly; check droppings; pull wet chop after 3 hrs"],
-        ["midday", `Midday Focus: ${plan.focus}`, plan.goal],
-        ["enrichment", "Toys & Foraging Check", "Rotate neem/sola chew toys; check clean water"],
-        ["sleep", "Bedtime Wind-Down (< 11:00 PM)", "Clear wet chop, leave pellets & water, 10-12 hrs dark sleep"]
+      const w=weekday(selectedDay);
+      const veg=["Thin carrot ribbon","Soft mashed carrot","Broccoli tips and optional cooked pea","Broccoli and red capsicum","Soft broccoli","Washed leafy green","Grated carrot and optional fully cooked, cooled moong"][w];
+      const care=program.care[selectedDay-1]||program.routine[w];
+      const checks=[
+        ["breakfast","8:00 am · Morning health check & breakfast","Observe appetite, breathing, energy and droppings. Change the paper. Wash bowls. Give fresh water and familiar dry pellets."],
+        ["veg","8:10 am · "+veg,"Offer a little in a separate dish. Keep pellets and water available. No pressure."],
+        ["cleanup","9:00 am · Clear fresh food","Clear earlier in heat. Wash the dish and check for dropped food. Record swallowed, shredded or unsure."],
+        ["care","1:00 pm · "+care,"Refresh water and check appetite and droppings. Supervise play and allow quiet rest."],
+        ["practice","5:30 pm · "+plan.focus,"One short voluntary lesson. Stop early if needed. Rest is fine."],
+        ["sleep","8:00 pm · Bedtime","Check intake, energy and droppings. Remove soiled food, refill water and leave dry pellets. Latch doors. Dark, quiet and ventilated until 8 am."]
       ];
-
+      if(w===4)checks.unshift(["weigh","Thursday · Before breakfast","Zero the scale with its perch. Record grams if willing. Never delay breakfast. Weigh more often during diet changes."]);
+      if(w===5)checks.splice(-1,0,["moong","7:45 pm · Optional moong","Rinse, cover with fresh water and refrigerate overnight. Otherwise serve carrot alone."]);
+      if(w===6)checks.unshift(["cook","7:15 am · Optional moong","Only if refrigerated overnight. Drain, rinse, boil in fresh water until soft, mash and cool fully. Skip if unsure."]);
       const listEl = document.getElementById("dailyChecklist");
       listEl.innerHTML = checks.map(([id, main, sub]) => {
         const checked = !!state[id];
@@ -1118,7 +1664,6 @@
           <div><div class="check-main">${main}</div><div class="check-sub">${sub}</div></div>
         </label>`;
       }).join("");
-
       listEl.querySelectorAll("input[type='checkbox']").forEach(cb => {
         cb.addEventListener("change", () => {
           const cur = loadDayState(selectedDay);
@@ -1127,8 +1672,7 @@
           cb.closest(".check-item").classList.toggle("done", cb.checked);
         });
       });
-
-      const fieldMap = [["amMl","am_ml"],["amTemp","am_temp"],["weightG","weight_g"],["pmMl","pm_ml"],["pmTemp","pm_temp"],["solidsIn","solids"],["notesIn","notes"]];
+      const fieldMap = [["weightG","weight_g"],["solidsIn","solids"],["notesIn","notes"]];
       fieldMap.forEach(([elId, key]) => {
         const el = document.getElementById(elId);
         el.value = state[key] ?? "";
@@ -1138,19 +1682,16 @@
           saveDayState(selectedDay, cur);
         };
       });
-
       document.getElementById("todayVideos").innerHTML = plan.videos.map(([title, url]) =>
         `<a class="video-link" href="${url}" target="_blank" rel="noopener"><span><span class="video-play">&#9656;</span>${title}</span><span style="color:var(--muted);font-size:12px;">YouTube &rarr;</span></a>`
       ).join("");
-
       document.getElementById("tomorrowNote").textContent = plan.tomorrow;
       renderDayGrid();
     }
-
     function renderDayGrid() {
       const grid = document.getElementById("dayGrid");
       let html = "";
-      for (let d = 1; d <= 30; d++) {
+      for (let d = 1; d <= 42; d++) {
         const p = getDayPlan(d);
         const cls = ["day-tile", d === selectedDay ? "current" : "", d === TODAY_DAY ? "today-mark" : ""].join(" ");
         html += `<button type="button" class="${cls}" data-jump="${d}">
@@ -1167,41 +1708,36 @@
         });
       });
     }
-
     function switchTab(name) {
       document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `tab-${name}`));
     }
-
     document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.getElementById("prevDayBtn").addEventListener("click", () => renderDay(selectedDay - 1));
     document.getElementById("nextDayBtn").addEventListener("click", () => renderDay(selectedDay + 1));
     document.getElementById("jumpTodayBtn").addEventListener("click", () => renderDay(TODAY_DAY));
-
     document.getElementById("copyLogBtn").addEventListener("click", async () => {
       const s = loadDayState(selectedDay);
       const parts = [`Day ${selectedDay} (${formatDateForDay(selectedDay)}) Blue Quaker log:`];
-      if (s.crop_am) parts.push("AM crop empty");
-      if (s.am_ml) parts.push(`AM feed ${s.am_ml} ml` + (s.am_temp ? ` at ${s.am_temp} C` : ""));
-      if (s.pm_ml) parts.push(`PM feed ${s.pm_ml} ml` + (s.pm_temp ? ` at ${s.pm_temp} C` : ""));
       if (s.weight_g) parts.push(`Weight ${s.weight_g} g`);
       if (s.solids) parts.push(`Solids: ${s.solids}`);
       if (s.notes) parts.push(`Notes: ${s.notes}`);
       const text = parts.join(" | ");
       try {
         await navigator.clipboard.writeText(text);
-        showToast("Log copied — paste into OpenBot chat");
+        showToast("Log copied");
       } catch {
         showToast(text);
       }
     });
-
     document.getElementById("clearDayBtn").addEventListener("click", () => {
-      localStorage.removeItem(storageKey(selectedDay));
+      if (!confirm("Reset this day’s checks? Your weight, food and notes will stay.")) return;
+      const saved=loadDayState(selectedDay);
+      document.querySelectorAll("[data-cid]").forEach(cb=>delete saved[cb.dataset.cid]);
+      saveDayState(selectedDay,saved);
       renderDay(selectedDay);
       showToast(`Day ${selectedDay} checklist reset`);
     });
-
     // Quick Timers
     const timers = {};
     document.querySelectorAll("[data-timer]").forEach(btn => {
@@ -1222,33 +1758,32 @@
         }
         btn.classList.add("running");
         btn.textContent = "Reset Timer";
+        const deadline=Date.now()+total*1000;
         timers[key] = setInterval(() => {
-          rem -= 1;
+          rem = Math.ceil((deadline-Date.now())/1000);
           out.textContent = fmt(Math.max(0, rem));
           if (rem <= 0) {
             clearInterval(timers[key]);
             timers[key] = null;
             btn.classList.remove("running");
             btn.textContent = "Done · Restart";
-            showToast(key === "corn" ? "Sweet corn soak done — drain & cool!" : "Training burst complete — end on a win!");
+            showToast("Two minutes · End the session and let him rest.");
           }
         }, 1000);
       });
     });
-
-    function updatePullFoodDisplay() {
-      const saved = localStorage.getItem("quaker_hub_pull_at");
-      document.getElementById("t-pull").textContent = saved || "--:-- IST";
+    function renderHistory(){
+      const target=document.getElementById("oldLogs");
+      // Keep records indexed under the original 14 December plan, without migration or overwrites.
+      for(let day=1;day<=60;day++){
+        const old=loadDayState(day,true);
+        if(!old||!Object.keys(old).length)continue;
+        const row=document.createElement("div");
+        row.textContent="Original day "+day+" · "+formatDateForDay(day-15)+"\n"+Object.entries(old).map(([k,v])=>k.replaceAll("_"," ")+" — "+String(v)).join("\n");
+        target.appendChild(row);
+      }
+      document.getElementById("archive").hidden=!target.childElementCount;
     }
-    document.getElementById("pullFoodBtn").addEventListener("click", () => {
-      const ist = getIstNow();
-      const pull = new Date(ist.getTime() + 150 * 60000);
-      const lbl = pull.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }) + " IST";
-      localStorage.setItem("quaker_hub_pull_at", lbl);
-      updatePullFoodDisplay();
-      showToast(`Remove wet food by ${lbl}`);
-    });
-
     // Food Checker
     let activeFilter = "all";
     function renderFoods() {
@@ -1264,7 +1799,7 @@
         return;
       }
       el.innerHTML = rows.map(f => {
-        const badgeLbl = f.type === "toxic" ? "TOXIC · NEVER" : (f.type === "treat" ? "TREAT (~10%)" : "SAFE DAILY");
+        const badgeLbl = f.type === "toxic" ? "AVOID" : (f.type === "treat" ? "SMALL TREAT" : "FOOD OPTION");
         return `<div class="food-row">
           <div><div class="food-name">${f.name}</div><div class="food-note">${f.note}</div></div>
           <span class="badge ${f.type}">${badgeLbl}</span>
@@ -1279,30 +1814,6 @@
         renderFoods();
       });
     });
-
-    // Temp Checker
-    const tempSlider = document.getElementById("tempSlider");
-    function updateTemp() {
-      const v = Number(tempSlider.value);
-      document.getElementById("tempVal").textContent = `${v.toFixed(1)}°C`;
-      const vd = document.getElementById("tempVerdict");
-      const ad = document.getElementById("tempAdvice");
-      if (v > 41) {
-        vd.textContent = "TOO HOT · CROP BURN RISK";
-        vd.style.color = "var(--red)";
-        ad.textContent = "Do NOT feed above 41°C. Stir thoroughly and cool the cup in a shallow bowl of cold water.";
-      } else if (v < 38) {
-        vd.textContent = "TOO COLD · CROP STASIS RISK";
-        vd.style.color = "var(--amber)";
-        ad.textContent = "Too cool (< 38°C) slows digestion. Set the cup in a bowl of hot water and stir back to 39°C. Never microwave.";
-      } else {
-        vd.textContent = v === 39 ? "OPTIMAL · IDEAL 39°C" : "SAFE RANGE (38-41°C)";
-        vd.style.color = "var(--green)";
-        ad.textContent = "Safe to feed! Stir well for even heat, pause every 1-2 ml, and stop when the crop feels softly full.";
-      }
-    }
-    tempSlider.addEventListener("input", updateTemp);
-
     // Gear Checklist
     function renderGear() {
       let saved = {};
@@ -1322,14 +1833,12 @@
         });
       });
     }
-
     // Init
     renderTopClock();
     setInterval(renderTopClock, 30000);
     renderDay(TODAY_DAY);
+    renderHistory();
     renderFoods();
-    updateTemp();
-    updatePullFoodDisplay();
     renderGear();
   </script>
 </body>
